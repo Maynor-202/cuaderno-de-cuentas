@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuaderno de Cuentas</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#074a52">
+<link rel="apple-touch-icon" href="icono-192.png">
+<style>
+:root{--teal:#074a52;--teal2:#0b5d66;--bg:#e9f0ef;--card:#fff;--ink:#17323a;--mut:#6b7f88;--green:#12805c;--red:#c2512f;--line:#e2eaea;--goldbg:#fff6dd;--gold:#8a6100}
+body.oscuro{--bg:#10222a;--card:#1a323d;--ink:#eef6f6;--mut:#a9bfc6;--line:#2b4854;--goldbg:#3a331c;--gold:#f0cf7a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+body.grande{font-size:19px}
+header{background:var(--teal);color:#fff;padding:18px 18px 16px;position:relative}
+.kicker{letter-spacing:.08em;font-size:.78em;color:#bfe0da;font-weight:700}
+h1{margin:4px 48px 2px 0;font-size:1.55em;line-height:1.15}
+.sub{color:#cfe6e1}.gear{position:absolute;top:14px;right:14px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.mesbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.messel{background:#fff;color:var(--teal);border-radius:999px;padding:8px 12px;font-weight:700;display:flex;gap:12px;align-items:center}
+.messel button{border:0;background:none;font-size:1em;color:var(--teal);cursor:pointer;font-weight:800}
+.aniochip{background:var(--teal2);border-radius:999px;padding:8px 14px;font-weight:700}
+main{padding:16px 16px 96px;max-width:560px;margin:auto}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.label{color:var(--mut);font-weight:700;letter-spacing:.05em;font-size:.82em}
+.big{font-size:2.5em;font-weight:800;color:var(--teal);margin:4px 0}
+body.oscuro .big{color:#7fd6c9}
+.row{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.row b{white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.amt{font-size:1.45em;font-weight:800}.ent{color:var(--green)}.sal{color:var(--red)}
+.dot{display:inline-flex;width:34px;height:34px;border-radius:50%;color:#fff;align-items:center;justify-content:center;font-weight:800;margin-right:8px;vertical-align:middle}
+.om{background:var(--goldbg);border:1px solid #ecd28a}.om .label{color:var(--gold)}
+h2{font-size:1.25em;margin:18px 0 10px}
+.add{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.mov{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.mov:last-child{border:0}.fecha{color:var(--mut);font-size:.85em}.conc{font-weight:600}
+.empty{text-align:center;color:var(--mut);padding:22px 8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;color:var(--mut);font:inherit;font-weight:700;padding:8px 2px;border-radius:14px;cursor:pointer}
+nav button.on{background:#d9ece8;color:var(--teal)}nav .ic{display:block;font-size:1.25em}
+.meses{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mescard{background:var(--card);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent}
+.mescard.on{border-color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:.94em}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.cfgrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cfgrow:last-child{border:0}.cfgrow small{color:var(--mut);display:block;margin-top:2px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,440px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label.f{display:block;margin:12px 0 4px;font-weight:700}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
+.btns{display:flex;gap:10px;margin-top:18px}.btns button{flex:1;padding:12px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--teal);color:#fff}.ghost{background:var(--bg);color:var(--ink)}.danger{background:#f7e3dc;color:var(--red)}
+#lock{position:fixed;inset:0;background:var(--teal);color:#fff;display:none;align-items:center;justify-content:center;z-index:9}
+#lock .box{width:min(88vw,340px);text-align:center}
+#lock input{text-align:center;font-size:1.4em;letter-spacing:.4em}
+.ok{color:var(--green);font-weight:800}.nota{white-space:pre-wrap;color:var(--mut)}
+</style></head><body>
+<div id="lock"><div class="box"><h1 style="margin:0">Cuaderno de Cuentas</h1><p>Escribe tu PIN</p>
+<input id="pinIn" type="password" inputmode="numeric" maxlength="8"><p id="pinErr"></p>
+<button class="add" style="background:#fff;color:var(--teal);width:100%;margin-top:12px" onclick="desbloquear()">Entrar</button></div></div>
+<header><div class="kicker">CUADERNO DE CUENTAS</div><h1 id="hCong"></h1><div class="sub">Congregación · México</div>
+<button class="gear" title="Configuración" onclick="ir('config')">⚙</button>
+<div class="mesbar"><div class="messel"><button onclick="cambiaMes(-1)">◀</button><span id="hMes"></span><button onclick="cambiaMes(1)">▶</button></div>
+<div class="aniochip" id="hAnio"></div></div></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<input type="file" id="fileImp" accept=".json,application/json" hidden>
+<script>
+const SEMILLA={"movimientos":[],"notas":{}};
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CAT0={entrada:[['om','Donaciones para la Obra Mundial (Caja)'],['cong','Donaciones para la Congregación (Caja)'],['otros-in','Otros ingresos']],
+salida:[['res-om','Resolución (Obra Mundial)'],['om-caja','Obra Mundial (De La Caja)'],['comida','Gastos de la Congregación (Comida de los Precursores)'],['mant','Gastos de mantenimiento (Salón del Reino)'],['sc','Gastos de la Congregación (visita del SC)'],['invit','Gastos de la Congregación (impresión de invitaciones)'],['otros-out','Otros gastos de la Congregación']]};
+const KEY='cuaderno-cuentas-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.movimientos){S={anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',
+movimientos:SEMILLA.movimientos.map(m=>({...m,anio:2026})),
+notas:Object.fromEntries(Object.entries(SEMILLA.notas).map(([k,v])=>['2026-'+k,v])),
+catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal'};guardar()}
+let vista='inicio';
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function guardar(){localStorage.setItem(KEY,JSON.stringify(S))}
+function cats(tipo){return [...CAT0[tipo],...(S.catExtra[tipo]||[])]}
+function catNombre(tipo,id){const c=cats(tipo).find(c=>c[0]===id);return c?c[1]:id}
+function movsMes(anio,mes){return S.movimientos.filter(m=>m.anio===anio&&m.mes===mes)}
+function totales(anio,mes){const ms=movsMes(anio,mes);
+ const e=ms.filter(m=>m.tipo==='entrada').reduce((a,m)=>a+ +m.monto,0);
+ const s=ms.filter(m=>m.tipo==='salida').reduce((a,m)=>a+ +m.monto,0);
+ const ant=S.movimientos.filter(m=>(m.anio<anio)||(m.anio===anio&&m.mes<mes))
+   .reduce((a,m)=>a+(m.tipo==='entrada'?+m.monto:-m.monto),0);
+ return{ent:e,sal:s,ant,mes:e-s,final:ant+e-s}}
+function ir(v){vista=v;render();scrollTo(0,0)}
+function cambiaMes(d){S.mes+=d;if(S.mes<1){S.mes=12;S.anio--}if(S.mes>12){S.mes=1;S.anio++}guardar();render()}
+function irMes(m){S.mes=m;guardar();ir('inicio')}
+function render(){
+ document.body.classList.toggle('oscuro',S.tema==='oscuro');
+ document.body.classList.toggle('grande',S.letra==='grande');
+ $('hCong').textContent=S.congregacion;$('hMes').textContent=MESES[S.mes-1]+' '+S.anio;$('hAnio').textContent=S.anio;
+ const nav=[['inicio','⌂','Inicio'],['meses','▦','Meses'],['cuadre','✓','Cuadre'],['resumen','☰','Resumen']];
+ $('nav').innerHTML=nav.map(n=>`<button class="${vista===n[0]?'on':''}" onclick="ir('${n[0]}')"><span class="ic">${n[1]}</span>${n[2]}</button>`).join('');
+ ({inicio:vInicio,meses:vMeses,cuadre:vCuadre,resumen:vResumen,config:vConfig}[vista])();
+}
+function listaMovs(ms){if(!ms.length)return`<div class="card empty">Aún no hay movimientos en ${MESES[S.mes-1].toLowerCase()}</div>`;
+ return`<div class="card">`+ms.map(m=>`<div class="mov" onclick="editar('${m.id}')"><div><div class="conc">${esc(m.concepto)}</div>
+ <div class="fecha">${esc(m.fecha)} · ${esc(catNombre(m.tipo,m.categoria))}</div></div>
+ <b class="${m.tipo==='entrada'?'ent':'sal'}">${m.tipo==='entrada'?'+':'−'} ${money(m.monto)}</b></div>`).join('')+`</div>`}
+function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
+ const om=ms.filter(m=>m.categoria==='om').reduce((a,m)=>a+ +m.monto,0);
+ const omDep=ms.filter(m=>m.categoria==='om-caja').reduce((a,m)=>a+ +m.monto,0);
+ const cong=ms.filter(m=>m.categoria==='cong').reduce((a,m)=>a+ +m.monto,0);
+ const otros=ms.filter(m=>m.categoria==='otros-in').reduce((a,m)=>a+ +m.monto,0);
+ const gastos=t.sal-omDep-(ms.filter(m=>m.categoria==='res-om').reduce((a,m)=>a+ +m.monto,0));
+ $('main').innerHTML=`
+ <div class="card"><div class="label">SALDO FINAL EN CAJA</div><div class="big">${money(t.final)}</div><hr>
+ <div class="row"><span>Saldo anterior</span><b>${money(t.ant)}</b></div>
+ <div class="row"><span>Saldo del mes</span><b>${money(t.mes)}</b></div></div>
+ <div class="grid2"><div class="card"><span class="dot" style="background:var(--green)">↓</span><b>ENTRADAS</b>
+ <div class="amt ent">${money(t.ent)}</div></div>
+ <div class="card"><span class="dot" style="background:var(--red)">↑</span><b>SALIDAS</b>
+ <div class="amt sal">${money(t.sal)}</div></div></div>
+ <div class="card om"><div class="label">OBRA MUNDIAL</div>
+ <div class="row"><span>Donaciones (Caja)</span><b>${money(om)}</b></div>
+ <div class="row"><span>Depositado de la caja</span><b>${money(omDep)}</b></div>
+ <div class="fecha">Se deposita completa · no se toca</div></div>
+ <div class="row" style="align-items:center"><h2 style="margin:0">Movimientos del mes</h2>
+ <button class="add" onclick="editar()">+ Agregar</button></div><div style="height:10px"></div>
+ ${listaMovs(ms)}
+ <div class="card"><div class="row"><span>Donaciones para la Congregación</span><b>${money(cong)}</b></div>
+ <div class="row"><span>Otros ingresos</span><b>${money(otros)}</b></div>
+ <div class="row"><span>Gastos de la Congregación</span><b>${money(gastos)}</b></div></div>`}
+function vMeses(){$('main').innerHTML=`<h2>Meses de ${S.anio}</h2><div class="meses">`+
+ MESES.map((n,i)=>{const t=totales(S.anio,i+1);return`<div class="mescard ${S.mes===i+1?'on':''}" onclick="irMes(${i+1})">
+ <b>${String(i+1).padStart(2,'0')}. ${n}</b><div class="fecha">Entradas ${money(t.ent)}</div>
+ <div class="fecha">Salidas ${money(t.sal)}</div><div><b>Saldo ${money(t.final)}</b></div></div>`}).join('')+`</div>`}
+function bloqueCat(tipo,titulo){const ms=movsMes(S.anio,S.mes);
+ return`<div class="card"><div class="label">${titulo}</div>`+cats(tipo).map(c=>{
+ const v=ms.filter(m=>m.tipo===tipo&&m.categoria===c[0]).reduce((a,m)=>a+ +m.monto,0);
+ return`<div class="row"><span>${esc(c[1])}</span><b>${money(v)}</b></div>`}).join('')+`</div>`}
+function vCuadre(){const t=totales(S.anio,S.mes),nota=S.notas[S.anio+'-'+S.mes]||'';
+ $('main').innerHTML=`<h2>Resumen y conciliación · ${MESES[S.mes-1]}</h2>
+ ${bloqueCat('entrada','ENTRADAS')}${bloqueCat('salida','SALIDAS')}
+ <div class="card"><div class="row"><span>Total entradas</span><b class="ent">${money(t.ent)}</b></div>
+ <div class="row"><span>Total salidas</span><b class="sal">${money(t.sal)}</b></div><hr>
+ <div class="row"><span>Saldo anterior</span><b>${money(t.ant)}</b></div>
+ <div class="row"><span>Saldo del mes</span><b>${money(t.mes)}</b></div>
+ <div class="row"><span><b>SALDO FINAL EN CAJA</b></span><b>${money(t.final)}</b></div>
+ <p class="ok">✓ Cuadra: saldo anterior + entradas − salidas = saldo final.</p></div>
+ <div class="card"><div class="label">NOTAS DEL MES</div>
+ <p class="nota">${esc(nota)||'Sin notas.'}</p>
+ <button class="add" onclick="editarNota()">Editar nota</button></div>`}
+function vResumen(){let te=0,ts=0;const filas=MESES.map((n,i)=>{const t=totales(S.anio,i+1);te+=t.ent;ts+=t.sal;
+ return`<tr onclick="irMes(${i+1})"><td>${n}</td><td>${money(t.ent)}</td><td>${money(t.sal)}</td><td><b>${money(t.final)}</b></td></tr>`}).join('');
+ const fin=totales(S.anio,12).final;
+ $('main').innerHTML=`<h2>Resumen del año ${S.anio}</h2><div class="card">
+ <table><tr><th>Mes</th><th>Entradas</th><th>Salidas</th><th>Saldo</th></tr>${filas}
+ <tr><td><b>TOTAL DEL AÑO</b></td><td><b>${money(te)}</b></td><td><b>${money(ts)}</b></td><td><b>${money(fin)}</b></td></tr></table></div>`}
+function cfgRow(t,s,fn){return`<div class="cfgrow" onclick="${fn}"><div><b>${t}</b><small>${s}</small></div><span>›</span></div>`}
+function vConfig(){$('main').innerHTML=`<h2>‹ Configuración</h2>
+ <div class="label">GENERAL</div><div class="card">
+ ${cfgRow('Año',S.anio,'cfgAnio()')}
+ ${cfgRow('Nombre de la congregación',esc(S.congregacion)+' · México','cfgCong()')}</div>
+ <div class="label">CATEGORÍAS</div><div class="card">
+ ${cfgRow('Categorías de entradas','Obra Mundial, Congregación, Otros','cfgCats("entrada")')}
+ ${cfgRow('Categorías de salidas','Resolución, mantenimiento, otros','cfgCats("salida")')}</div>
+ <div class="label">RESPALDO</div><div class="card">
+ ${cfgRow('Exportar respaldo','Guardar una copia de las cuentas','exportar()')}
+ ${cfgRow('Importar respaldo','Restaurar desde una copia','document.getElementById("fileImp").click()')}</div>
+ <div class="label">SEGURIDAD Y APARIENCIA</div><div class="card">
+ ${cfgRow('Bloqueo con PIN',S.pin?'Activado · tocar para cambiar o quitar':'Desactivado · tocar para poner PIN','cfgPin()')}
+ ${cfgRow('Apariencia',(S.tema==='oscuro'?'Tema oscuro':'Tema verde azulado')+' · letra '+S.letra,'cfgApariencia()')}</div>
+ <p class="fecha" style="text-align:center">Solo tú ves estas cuentas en tu teléfono.</p>`}
+function dlg(html){const d=$('dlg');d.innerHTML=html;d.showModal()}
+function cerrar(){$('dlg').close()}
+function editar(id){const m=id?S.movimientos.find(x=>x.id===id):{fecha:'',concepto:'',tipo:'entrada',categoria:'cong',monto:''};
+ dlg(`<h2 style="margin-top:0">${id?'Editar':'Agregar'} movimiento · ${MESES[S.mes-1]} ${S.anio}</h2>
+ <label class="f">Fecha</label><input id="fFecha" value="${esc(m.fecha)}" placeholder="Ej. 05">
+ <label class="f">Tipo</label><select id="fTipo" onchange="pintaCats()">
+ <option value="entrada" ${m.tipo==='entrada'?'selected':''}>Entrada</option>
+ <option value="salida" ${m.tipo==='salida'?'selected':''}>Salida</option></select>
+ <label class="f">Categoría</label><select id="fCat"></select>
+ <label class="f">Concepto</label><input id="fConc" value="${esc(m.concepto)}">
+ <label class="f">Monto ($)</label><input id="fMonto" type="number" step="0.01" min="0" inputmode="decimal" value="${m.monto}">
+ <div class="btns">${id?`<button class="danger" onclick="borrar('${id}')">Eliminar</button>`:''}
+ <button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="guardarMov('${id||''}')">Guardar</button></div>`);
+ pintaCats(m.categoria)}
+function pintaCats(sel){const tipo=$('fTipo').value;
+ $('fCat').innerHTML=cats(tipo).map(c=>`<option value="${c[0]}" ${c[0]===sel?'selected':''}>${esc(c[1])}</option>`).join('');
+ if(!sel)$('fConc').value=cats(tipo)[0][1];
+ $('fCat').onchange=()=>{$('fConc').value=catNombre(tipo,$('fCat').value)}}
+function guardarMov(id){const datos={anio:S.anio,mes:S.mes,fecha:$('fFecha').value.trim(),
+ concepto:$('fConc').value.trim()||catNombre($('fTipo').value,$('fCat').value),
+ tipo:$('fTipo').value,categoria:$('fCat').value,monto:Math.round((parseFloat($('fMonto').value)||0)*100)/100};
+ if(id)Object.assign(S.movimientos.find(x=>x.id===id),datos);
+ else S.movimientos.push({id:'m'+Date.now(),...datos});
+ guardar();cerrar();render()}
+function borrar(id){if(!confirm('¿Eliminar este movimiento?'))return;
+ S.movimientos=S.movimientos.filter(x=>x.id!==id);guardar();cerrar();render()}
+function editarNota(){dlg(`<h2 style="margin-top:0">Nota de ${MESES[S.mes-1]}</h2>
+ <textarea id="fNota" rows="5">${esc(S.notas[S.anio+'-'+S.mes]||'')}</textarea>
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="S.notas[S.anio+'-'+S.mes]=document.getElementById('fNota').value;guardar();cerrar();render()">Guardar</button></div>`)}
+function cfgAnio(){dlg(`<h2 style="margin-top:0">Año</h2><input id="fAnio" type="number" value="${S.anio}">
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="S.anio=parseInt(document.getElementById('fAnio').value)||S.anio;guardar();cerrar();render()">Guardar</button></div>`)}
+function cfgCong(){dlg(`<h2 style="margin-top:0">Nombre de la congregación</h2><input id="fCong" value="${esc(S.congregacion)}">
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="S.congregacion=document.getElementById('fCong').value.trim()||S.congregacion;guardar();cerrar();render()">Guardar</button></div>`)}
+function cfgCats(tipo){dlg(`<h2 style="margin-top:0">Categorías de ${tipo}s</h2>`+
+ cats(tipo).map(c=>`<div class="cfgrow"><span>${esc(c[1])}</span>
+ ${(S.catExtra[tipo]||[]).some(x=>x[0]===c[0])?`<button class="danger" style="border:0;border-radius:8px;padding:6px 10px" onclick="quitaCat('${tipo}','${c[0]}')">Quitar</button>`:''}</div>`).join('')+
+ `<label class="f">Nueva categoría</label><input id="fNuevaCat">
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cerrar</button>
+ <button class="primary" onclick="agregaCat('${tipo}')">Agregar</button></div>`)}
+function agregaCat(tipo){const n=$('fNuevaCat').value.trim();if(!n)return;
+ S.catExtra[tipo].push(['x'+Date.now(),n]);guardar();cfgCats(tipo)}
+function quitaCat(tipo,id){S.catExtra[tipo]=S.catExtra[tipo].filter(c=>c[0]!==id);guardar();cfgCats(tipo)}
+function exportar(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='respaldo-cuaderno-cuentas.json';a.click();URL.revokeObjectURL(a.href)}
+$('fileImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
+ try{const d=JSON.parse(t);if(!d.movimientos)throw 0;
+ if(confirm('¿Restaurar este respaldo? Reemplaza los datos actuales.')){S=d;guardar();render();alert('Respaldo restaurado.')}
+ }catch(_){alert('Ese archivo no es un respaldo válido.')}})};
+async function hashPin(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cuaderno:'+p));
+ return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p}}
+function cfgPin(){dlg(`<h2 style="margin-top:0">Bloqueo con PIN</h2>
+ <p class="fecha">${S.pin?'Escribe un PIN nuevo, o déjalo vacío y guarda para quitarlo.':'Escribe un PIN de 4 a 8 números.'}</p>
+ <input id="fPin" type="password" inputmode="numeric" maxlength="8">
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="guardarPin()">Guardar</button></div>`)}
+async function guardarPin(){const p=$('fPin').value.trim();
+ if(p&&!/^\d{4,8}$/.test(p)){alert('El PIN debe tener de 4 a 8 números.');return}
+ S.pin=p?await hashPin(p):null;guardar();cerrar();render()}
+async function desbloquear(){if(await hashPin($('pinIn').value.trim())===S.pin){
+ sessionStorage.setItem('cuaderno-ok','1');$('lock').style.display='none'}
+ else $('pinErr').textContent='PIN incorrecto.'}
+function cfgApariencia(){dlg(`<h2 style="margin-top:0">Apariencia</h2>
+ <label class="f">Tema</label><select id="fTema">
+ <option value="verde" ${S.tema==='verde'?'selected':''}>Verde azulado</option>
+ <option value="oscuro" ${S.tema==='oscuro'?'selected':''}>Oscuro</option></select>
+ <label class="f">Letra</label><select id="fLetra">
+ <option value="normal" ${S.letra==='normal'?'selected':''}>Normal</option>
+ <option value="grande" ${S.letra==='grande'?'selected':''}>Grande</option></select>
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="S.tema=document.getElementById('fTema').value;S.letra=document.getElementById('fLetra').value;guardar();cerrar();render()">Guardar</button></div>`)}
+if(S.pin&&!sessionStorage.getItem('cuaderno-ok'))$('lock').style.display='flex';
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>
