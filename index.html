@@ -103,9 +103,10 @@ function render(){
  ({inicio:vInicio,meses:vMeses,cuadre:vCuadre,resumen:vResumen,config:vConfig}[vista])();
 }
 function listaMovs(ms){if(!ms.length)return`<div class="card empty">Aún no hay movimientos en ${MESES[S.mes-1].toLowerCase()}</div>`;
- return`<div class="card">`+ms.map(m=>`<div class="mov" onclick="editar('${m.id}')"><div><div class="conc">${esc(m.concepto)}</div>
- <div class="fecha">${esc(m.fecha)} · ${esc(catNombre(m.tipo,m.categoria))}</div></div>
- <b class="${m.tipo==='entrada'?'ent':'sal'}">${m.tipo==='entrada'?'+':'−'} ${money(m.monto)}</b></div>`).join('')+`</div>`}
+ return`<div class="card">`+ms.map(m=>{const cat=catNombre(m.tipo,m.categoria),conc=(m.concepto||'').trim();
+ return`<div class="mov" onclick="editar('${m.id}')"><div><div class="conc">${esc(conc||cat)}</div>
+ <div class="fecha">${esc(m.fecha)}${conc&&conc!==cat?' · '+esc(cat):''}</div></div>
+ <b class="${m.tipo==='entrada'?'ent':'sal'}">${m.tipo==='entrada'?'+':'−'} ${money(m.monto)}</b></div>`}).join('')+`</div>`}
 function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
  const om=ms.filter(m=>m.categoria==='om').reduce((a,m)=>a+ +m.monto,0);
  const omDep=ms.filter(m=>m.categoria==='om-caja').reduce((a,m)=>a+ +m.monto,0);
@@ -174,24 +175,23 @@ function vConfig(){$('main').innerHTML=`<h2>‹ Configuración</h2>
 function dlg(html){const d=$('dlg');d.innerHTML=html;d.showModal()}
 function cerrar(){$('dlg').close()}
 function editar(id){const m=id?S.movimientos.find(x=>x.id===id):{fecha:'',concepto:'',tipo:'entrada',categoria:'cong',monto:''};
+ const concIni=(m.concepto||'').trim()===catNombre(m.tipo,m.categoria)?'':(m.concepto||'');
  dlg(`<h2 style="margin-top:0">${id?'Editar':'Agregar'} movimiento · ${MESES[S.mes-1]} ${S.anio}</h2>
  <label class="f">Fecha</label><input id="fFecha" value="${esc(m.fecha)}" placeholder="Ej. 05">
  <label class="f">Tipo</label><select id="fTipo" onchange="pintaCats()">
  <option value="entrada" ${m.tipo==='entrada'?'selected':''}>Entrada</option>
  <option value="salida" ${m.tipo==='salida'?'selected':''}>Salida</option></select>
  <label class="f">Categoría</label><select id="fCat"></select>
- <label class="f">Concepto</label><input id="fConc" value="${esc(m.concepto)}">
+ <label class="f">Concepto (opcional)</label><input id="fConc" value="${esc(concIni)}" placeholder="Detalle, si quieres. Puedes dejarlo en blanco">
  <label class="f">Monto ($)</label><input id="fMonto" type="number" step="0.01" min="0" inputmode="decimal" value="${m.monto}">
  <div class="btns">${id?`<button class="danger" onclick="borrar('${id}')">Eliminar</button>`:''}
  <button class="ghost" onclick="cerrar()">Cancelar</button>
  <button class="primary" onclick="guardarMov('${id||''}')">Guardar</button></div>`);
  pintaCats(m.categoria)}
 function pintaCats(sel){const tipo=$('fTipo').value;
- $('fCat').innerHTML=cats(tipo).map(c=>`<option value="${c[0]}" ${c[0]===sel?'selected':''}>${esc(c[1])}</option>`).join('');
- if(!sel)$('fConc').value=cats(tipo)[0][1];
- $('fCat').onchange=()=>{$('fConc').value=catNombre(tipo,$('fCat').value)}}
+ $('fCat').innerHTML=cats(tipo).map(c=>`<option value="${c[0]}" ${c[0]===sel?'selected':''}>${esc(c[1])}</option>`).join('')}
 function guardarMov(id){const datos={anio:S.anio,mes:S.mes,fecha:$('fFecha').value.trim(),
- concepto:$('fConc').value.trim()||catNombre($('fTipo').value,$('fCat').value),
+ concepto:$('fConc').value.trim(),
  tipo:$('fTipo').value,categoria:$('fCat').value,monto:Math.round((parseFloat($('fMonto').value)||0)*100)/100};
  if(id)Object.assign(S.movimientos.find(x=>x.id===id),datos);
  else S.movimientos.push({id:'m'+Date.now(),...datos});
