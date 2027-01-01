@@ -86,8 +86,9 @@ const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function guardar(){localStorage.setItem(KEY,JSON.stringify(S))}
 function cats(tipo){return [...CAT0[tipo],...(S.catExtra[tipo]||[])]}
-function tipoMov(m){if(CAT0.entrada.some(c=>c[0]===m.categoria))return'entrada';if(CAT0.salida.some(c=>c[0]===m.categoria))return'salida';return m.tipo}
-function normalizaMovs(){const vistos=new Map();(S.movimientos||[]).forEach(m=>{m.tipo=tipoMov(m);vistos.set(m.id||JSON.stringify(m),m)});S.movimientos=[...vistos.values()]}
+function tipoMov(m){if(m.tipo==='entrada'||m.tipo==='salida')return m.tipo;if(CAT0.salida.some(c=>c[0]===m.categoria))return'salida';return'entrada'}
+function catMov(m){const t=tipoMov(m);if(t==='salida'&&m.categoria==='om')return'om-caja';if(t==='entrada'&&m.categoria==='om-caja')return'om';return m.categoria}
+function normalizaMovs(){const vistos=new Map();(S.movimientos||[]).forEach(m=>{m.categoria=catMov(m);vistos.set(m.id||JSON.stringify(m),m)});S.movimientos=[...vistos.values()]}
 function catNombre(tipo,id){const c=cats(tipo).find(c=>c[0]===id);return c?c[1]:id}
 function movsMes(anio,mes){return S.movimientos.filter(m=>m.anio===anio&&m.mes===mes)}
 function totales(anio,mes){const ms=movsMes(anio,mes);
@@ -108,16 +109,16 @@ function render(){
  ({inicio:vInicio,meses:vMeses,cuadre:vCuadre,resumen:vResumen,config:vConfig}[vista])();
 }
 function listaMovs(ms){if(!ms.length)return`<div class="card empty">Aún no hay movimientos en ${MESES[S.mes-1].toLowerCase()}</div>`;
- return`<div class="card">`+ms.map(m=>{const cat=catNombre(m.tipo,m.categoria),conc=(m.concepto||'').trim();
+ return`<div class="card">`+ms.map(m=>{const cat=catNombre(tipoMov(m),catMov(m)),conc=(m.concepto||'').trim();
  return`<div class="mov" onclick="editar('${m.id}')"><div><div class="conc">${esc(conc||cat)}</div>
  <div class="fecha">${esc(m.fecha)}${conc&&conc!==cat?' · '+esc(cat):''}</div></div>
- <b class="${m.tipo==='entrada'?'ent':'sal'}">${m.tipo==='entrada'?'+':'−'} ${money(m.monto)}</b></div>`}).join('')+`</div>`}
+ <b class="${tipoMov(m)==='entrada'?'ent':'sal'}">${tipoMov(m)==='entrada'?'+':'−'} ${money(m.monto)}</b></div>`}).join('')+`</div>`}
 function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
- const om=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='om').reduce((a,m)=>a+ +m.monto,0);
- const omDep=ms.filter(m=>tipoMov(m)==='salida'&&m.categoria==='om-caja').reduce((a,m)=>a+ +m.monto,0);
- const cong=ms.filter(m=>m.categoria==='cong').reduce((a,m)=>a+ +m.monto,0);
- const otros=ms.filter(m=>m.categoria==='otros-in').reduce((a,m)=>a+ +m.monto,0);
- const gastos=t.sal-omDep-(ms.filter(m=>m.categoria==='res-om').reduce((a,m)=>a+ +m.monto,0));
+ const om=ms.filter(m=>tipoMov(m)==='entrada'&&catMov(m)==='om').reduce((a,m)=>a+ +m.monto,0);
+ const omDep=ms.filter(m=>tipoMov(m)==='salida'&&catMov(m)==='om-caja').reduce((a,m)=>a+ +m.monto,0);
+ const cong=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='cong').reduce((a,m)=>a+ +m.monto,0);
+ const otros=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='otros-in').reduce((a,m)=>a+ +m.monto,0);
+ const gastos=t.sal-omDep-(ms.filter(m=>tipoMov(m)==='salida'&&m.categoria==='res-om').reduce((a,m)=>a+ +m.monto,0));
  $('main').innerHTML=`
  <div class="card"><div class="label">SALDO FINAL EN CAJA</div><div class="big">${money(t.final)}</div><hr>
  <div class="row"><span>Saldo anterior</span><b>${money(t.ant)}</b></div>
@@ -142,7 +143,7 @@ function vMeses(){$('main').innerHTML=`<h2>Meses de ${S.anio}</h2><div class="me
  <div class="fecha">Salidas ${money(t.sal)}</div><div><b>Saldo ${money(t.final)}</b></div></div>`}).join('')+`</div>`}
 function bloqueCat(tipo,titulo){const ms=movsMes(S.anio,S.mes),cls=tipo==='salida'?'sal':'ent';
  return`<div class="card"><div class="label ${cls}">${titulo}</div>`+cats(tipo).map(c=>{
- const v=ms.filter(m=>tipoMov(m)===tipo&&m.categoria===c[0]).reduce((a,m)=>a+ +m.monto,0);
+ const v=ms.filter(m=>tipoMov(m)===tipo&&catMov(m)===c[0]).reduce((a,m)=>a+ +m.monto,0);
  return`<div class="row"><span>${esc(c[1])}</span><b class="${cls}">${money(v)}</b></div>`}).join('')+`</div>`}
 function vCuadre(){const t=totales(S.anio,S.mes),nota=S.notas[S.anio+'-'+S.mes]||'';
  $('main').innerHTML=`<h2>Resumen y conciliación · ${MESES[S.mes-1]}</h2>
@@ -183,7 +184,7 @@ function vConfig(){window._pinActual=S.pin;$('main').innerHTML=`<h2>‹ Configur
 function dlg(html){const d=$('dlg');d.innerHTML=html;d.showModal()}
 function cerrar(){$('dlg').close()}
 function editar(id){const m=id?S.movimientos.find(x=>x.id===id):{fecha:'',concepto:'',tipo:'entrada',categoria:'cong',monto:''};
- const concIni=(m.concepto||'').trim()===catNombre(m.tipo,m.categoria)?'':(m.concepto||'');
+ const concIni=(m.concepto||'').trim()===catNombre(tipoMov(m),catMov(m))?'':(m.concepto||'');
  dlg(`<h2 style="margin-top:0">${id?'Editar':'Agregar'} movimiento · ${MESES[S.mes-1]} ${S.anio}</h2>
  <label class="f">Fecha</label><input id="fFecha" value="${esc(m.fecha)}" placeholder="Ej. 05">
  <label class="f">Tipo</label><select id="fTipo" onchange="pintaCats()">
@@ -195,7 +196,7 @@ function editar(id){const m=id?S.movimientos.find(x=>x.id===id):{fecha:'',concep
  <div class="btns">${id?`<button class="danger" onclick="borrar('${id}')">Eliminar</button>`:''}
  <button class="ghost" onclick="cerrar()">Cancelar</button>
  <button class="primary" onclick="guardarMov('${id||''}')">Guardar</button></div>`);
- pintaCats(m.categoria)}
+ pintaCats(catMov(m))}
 function pintaCats(sel){const tipo=$('fTipo').value;
  $('fCat').innerHTML=cats(tipo).map(c=>`<option value="${c[0]}" ${c[0]===sel?'selected':''}>${esc(c[1])}</option>`).join('')}
 function guardarMov(id){const datos={anio:S.anio,mes:S.mes,fecha:$('fFecha').value.trim(),
