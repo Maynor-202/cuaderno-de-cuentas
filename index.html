@@ -43,6 +43,8 @@ table{width:100%;border-collapse:collapse;font-size:.94em}th,td{padding:8px 4px;
 th:first-child,td:first-child{text-align:left}
 .cfgrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .cfgrow:last-child{border:0}.cfgrow small{color:var(--mut);display:block;margin-top:2px}
+label.cfgrow{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fileimp{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;overflow:hidden}
 dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,440px);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 label.f{display:block;margin:12px 0 4px;font-weight:700}
@@ -64,7 +66,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 <main id="main"></main>
 <nav id="nav"></nav>
 <dialog id="dlg"></dialog>
-<input type="file" id="fileImp" accept=".json,application/json" hidden>
+<input type="file" id="fileImp" class="fileimp" accept=".json,application/json,text/plain,*/*" aria-label="Elegir archivo de respaldo">
 <script>
 const SEMILLA={"movimientos":[],"notas":{}};
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -158,7 +160,7 @@ function vResumen(){let te=0,ts=0;const filas=MESES.map((n,i)=>{const t=totales(
  <table><tr><th>Mes</th><th>Entradas</th><th>Salidas</th><th>Saldo</th></tr>${filas}
  <tr><td><b>TOTAL DEL AÑO</b></td><td><b>${money(te)}</b></td><td><b>${money(ts)}</b></td><td><b>${money(fin)}</b></td></tr></table></div>`}
 function cfgRow(t,s,fn){return`<div class="cfgrow" onclick="${fn}"><div><b>${t}</b><small>${s}</small></div><span>›</span></div>`}
-function vConfig(){$('main').innerHTML=`<h2>‹ Configuración</h2>
+function vConfig(){window._pinActual=S.pin;$('main').innerHTML=`<h2>‹ Configuración</h2>
  <div class="label">GENERAL</div><div class="card">
  ${cfgRow('Año',S.anio,'cfgAnio()')}
  ${cfgRow('Nombre de la congregación',esc(S.congregacion)+' · México','cfgCong()')}</div>
@@ -167,7 +169,7 @@ function vConfig(){$('main').innerHTML=`<h2>‹ Configuración</h2>
  ${cfgRow('Categorías de salidas','Resolución, mantenimiento, otros','cfgCats("salida")')}</div>
  <div class="label">RESPALDO</div><div class="card">
  ${cfgRow('Exportar respaldo','Guardar una copia de las cuentas','exportar()')}
- ${cfgRow('Importar respaldo','Restaurar desde una copia','document.getElementById("fileImp").click()')}</div>
+ <label class="cfgrow" for="fileImp"><div><b>Importar respaldo</b><small>Restaurar desde una copia · toca para elegir el archivo</small></div><span>›</span></label></div>
  <div class="label">SEGURIDAD Y APARIENCIA</div><div class="card">
  ${cfgRow('Bloqueo con PIN',S.pin?'Activado · tocar para cambiar o quitar':'Desactivado · tocar para poner PIN','cfgPin()')}
  ${cfgRow('Apariencia',(S.tema==='oscuro'?'Tema oscuro':'Tema verde azulado')+' · letra '+S.letra,'cfgApariencia()')}</div>
@@ -220,10 +222,17 @@ function quitaCat(tipo,id){S.catExtra[tipo]=S.catExtra[tipo].filter(c=>c[0]!==id
 function exportar(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='respaldo-cuaderno-cuentas.json';a.click();URL.revokeObjectURL(a.href)}
-$('fileImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
- try{const d=JSON.parse(t);if(!d.movimientos)throw 0;
- if(confirm('¿Restaurar este respaldo? Reemplaza los datos actuales.')){S=d;guardar();render();alert('Respaldo restaurado.')}
- }catch(_){alert('Ese archivo no es un respaldo válido.')}})};
+$('fileImp').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ const leer=t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.movimientos))throw 0;
+  if(confirm('¿Restaurar este respaldo? Reemplaza los datos actuales.')){
+   S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal'},d);
+   if(!S.catExtra)S.catExtra={entrada:[],salida:[]};
+   if(!d.pin&&window._pinActual)S.pin=window._pinActual;
+   S.movimientos=S.movimientos.map(m=>Object.assign({anio:S.anio,concepto:''},m));
+   guardar();vista='inicio';render();alert('Respaldo restaurado. Saldo final: '+money(totales(S.anio,S.mes).final))}
+ }catch(_){alert('Ese archivo no es un respaldo válido.')}};
+ if(f.text)f.text().then(leer).catch(()=>{const r=new FileReader();r.onload=()=>leer(r.result);r.readAsText(f)});
+ else{const r=new FileReader();r.onload=()=>leer(r.result);r.readAsText(f)}});
 async function hashPin(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cuaderno:'+p));
  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p}}
 function cfgPin(){dlg(`<h2 style="margin-top:0">Bloqueo con PIN</h2>
