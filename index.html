@@ -169,7 +169,10 @@ function vConfig(){window._pinActual=S.pin;$('main').innerHTML=`<h2>‹ Configur
  ${cfgRow('Categorías de salidas','Resolución, mantenimiento, otros','cfgCats("salida")')}</div>
  <div class="label">RESPALDO</div><div class="card">
  ${cfgRow('Exportar respaldo','Guardar una copia de las cuentas','exportar()')}
- <label class="cfgrow" for="fileImp"><div><b>Importar respaldo</b><small>Restaurar desde una copia · toca para elegir el archivo</small></div><span>›</span></label></div>
+ <label class="cfgrow" for="fileImp"><div><b>Importar respaldo</b><small>Restaurar desde una copia · toca para elegir el archivo</small></div><span>›</span></label>
+ <div style="padding:13px 0"><b>Pegar respaldo</b><small style="color:var(--mut);display:block;margin:2px 0 8px">Si no puedes elegir el archivo, pega aquí el texto del respaldo</small>
+ <textarea id="txtPegar" rows="6" placeholder="Pega aquí el respaldo completo" aria-label="Pegar respaldo"></textarea>
+ <button class="add" style="width:100%;margin-top:10px" onclick="restaurarPegado()">Restaurar pegado</button></div></div>
  <div class="label">SEGURIDAD Y APARIENCIA</div><div class="card">
  ${cfgRow('Bloqueo con PIN',S.pin?'Activado · tocar para cambiar o quitar':'Desactivado · tocar para poner PIN','cfgPin()')}
  ${cfgRow('Apariencia',(S.tema==='oscuro'?'Tema oscuro':'Tema verde azulado')+' · letra '+S.letra,'cfgApariencia()')}</div>
@@ -222,17 +225,22 @@ function quitaCat(tipo,id){S.catExtra[tipo]=S.catExtra[tipo].filter(c=>c[0]!==id
 function exportar(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='respaldo-cuaderno-cuentas.json';a.click();URL.revokeObjectURL(a.href)}
-$('fileImp').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
- const leer=t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.movimientos))throw 0;
+function restaurarRespaldo(t){try{
+  t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  const d=JSON.parse(t);if(!d||!Array.isArray(d.movimientos))throw 0;
   if(confirm('¿Restaurar este respaldo? Reemplaza los datos actuales.')){
    S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal'},d);
    if(!S.catExtra)S.catExtra={entrada:[],salida:[]};
    if(!d.pin&&window._pinActual)S.pin=window._pinActual;
    S.movimientos=S.movimientos.map(m=>Object.assign({anio:S.anio,concepto:''},m));
    guardar();vista='inicio';render();alert('Respaldo restaurado. Saldo final: '+money(totales(S.anio,S.mes).final))}
- }catch(_){alert('Ese archivo no es un respaldo válido.')}};
- if(f.text)f.text().then(leer).catch(()=>{const r=new FileReader();r.onload=()=>leer(r.result);r.readAsText(f)});
- else{const r=new FileReader();r.onload=()=>leer(r.result);r.readAsText(f)}});
+ }catch(_){alert('Ese texto no es un respaldo válido. Pega el respaldo completo.')}}
+function restaurarPegado(){const t=$('txtPegar').value;
+ if(!t.trim()){alert('Pega primero el texto del respaldo en el cuadro.');return}
+ restaurarRespaldo(t)}
+$('fileImp').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(f.text)f.text().then(restaurarRespaldo).catch(()=>{const r=new FileReader();r.onload=()=>restaurarRespaldo(r.result);r.readAsText(f)});
+ else{const r=new FileReader();r.onload=()=>restaurarRespaldo(r.result);r.readAsText(f)}});
 async function hashPin(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cuaderno:'+p));
  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p}}
 function cfgPin(){dlg(`<h2 style="margin-top:0">Bloqueo con PIN</h2>
