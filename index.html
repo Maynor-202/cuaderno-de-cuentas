@@ -79,19 +79,22 @@ if(!S||!S.movimientos){S={anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',
 movimientos:SEMILLA.movimientos.map(m=>({...m,anio:2026})),
 notas:Object.fromEntries(Object.entries(SEMILLA.notas).map(([k,v])=>['2026-'+k,v])),
 catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal'};guardar()}
+normalizaMovs();guardar();
 let vista='inicio';
 const $=id=>document.getElementById(id);
 const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function guardar(){localStorage.setItem(KEY,JSON.stringify(S))}
 function cats(tipo){return [...CAT0[tipo],...(S.catExtra[tipo]||[])]}
+function tipoMov(m){if(CAT0.entrada.some(c=>c[0]===m.categoria))return'entrada';if(CAT0.salida.some(c=>c[0]===m.categoria))return'salida';return m.tipo}
+function normalizaMovs(){const vistos=new Map();(S.movimientos||[]).forEach(m=>{m.tipo=tipoMov(m);vistos.set(m.id||JSON.stringify(m),m)});S.movimientos=[...vistos.values()]}
 function catNombre(tipo,id){const c=cats(tipo).find(c=>c[0]===id);return c?c[1]:id}
 function movsMes(anio,mes){return S.movimientos.filter(m=>m.anio===anio&&m.mes===mes)}
 function totales(anio,mes){const ms=movsMes(anio,mes);
- const e=ms.filter(m=>m.tipo==='entrada').reduce((a,m)=>a+ +m.monto,0);
- const s=ms.filter(m=>m.tipo==='salida').reduce((a,m)=>a+ +m.monto,0);
+ const e=ms.filter(m=>tipoMov(m)==='entrada').reduce((a,m)=>a+ +m.monto,0);
+ const s=ms.filter(m=>tipoMov(m)==='salida').reduce((a,m)=>a+ +m.monto,0);
  const ant=S.movimientos.filter(m=>(m.anio<anio)||(m.anio===anio&&m.mes<mes))
-   .reduce((a,m)=>a+(m.tipo==='entrada'?+m.monto:-m.monto),0);
+   .reduce((a,m)=>a+(tipoMov(m)==='entrada'?+m.monto:-m.monto),0);
  return{ent:e,sal:s,ant,mes:e-s,final:ant+e-s}}
 function ir(v){vista=v;render();scrollTo(0,0)}
 function cambiaMes(d){S.mes+=d;if(S.mes<1){S.mes=12;S.anio--}if(S.mes>12){S.mes=1;S.anio++}guardar();render()}
@@ -110,8 +113,8 @@ function listaMovs(ms){if(!ms.length)return`<div class="card empty">Aún no hay 
  <div class="fecha">${esc(m.fecha)}${conc&&conc!==cat?' · '+esc(cat):''}</div></div>
  <b class="${m.tipo==='entrada'?'ent':'sal'}">${m.tipo==='entrada'?'+':'−'} ${money(m.monto)}</b></div>`}).join('')+`</div>`}
 function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
- const om=ms.filter(m=>m.categoria==='om').reduce((a,m)=>a+ +m.monto,0);
- const omDep=ms.filter(m=>m.categoria==='om-caja').reduce((a,m)=>a+ +m.monto,0);
+ const om=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='om').reduce((a,m)=>a+ +m.monto,0);
+ const omDep=ms.filter(m=>tipoMov(m)==='salida'&&m.categoria==='om-caja').reduce((a,m)=>a+ +m.monto,0);
  const cong=ms.filter(m=>m.categoria==='cong').reduce((a,m)=>a+ +m.monto,0);
  const otros=ms.filter(m=>m.categoria==='otros-in').reduce((a,m)=>a+ +m.monto,0);
  const gastos=t.sal-omDep-(ms.filter(m=>m.categoria==='res-om').reduce((a,m)=>a+ +m.monto,0));
@@ -137,10 +140,10 @@ function vMeses(){$('main').innerHTML=`<h2>Meses de ${S.anio}</h2><div class="me
  MESES.map((n,i)=>{const t=totales(S.anio,i+1);return`<div class="mescard ${S.mes===i+1?'on':''}" onclick="irMes(${i+1})">
  <b>${String(i+1).padStart(2,'0')}. ${n}</b><div class="fecha">Entradas ${money(t.ent)}</div>
  <div class="fecha">Salidas ${money(t.sal)}</div><div><b>Saldo ${money(t.final)}</b></div></div>`}).join('')+`</div>`}
-function bloqueCat(tipo,titulo){const ms=movsMes(S.anio,S.mes);
- return`<div class="card"><div class="label">${titulo}</div>`+cats(tipo).map(c=>{
- const v=ms.filter(m=>m.tipo===tipo&&m.categoria===c[0]).reduce((a,m)=>a+ +m.monto,0);
- return`<div class="row"><span>${esc(c[1])}</span><b>${money(v)}</b></div>`}).join('')+`</div>`}
+function bloqueCat(tipo,titulo){const ms=movsMes(S.anio,S.mes),cls=tipo==='salida'?'sal':'ent';
+ return`<div class="card"><div class="label ${cls}">${titulo}</div>`+cats(tipo).map(c=>{
+ const v=ms.filter(m=>tipoMov(m)===tipo&&m.categoria===c[0]).reduce((a,m)=>a+ +m.monto,0);
+ return`<div class="row"><span>${esc(c[1])}</span><b class="${cls}">${money(v)}</b></div>`}).join('')+`</div>`}
 function vCuadre(){const t=totales(S.anio,S.mes),nota=S.notas[S.anio+'-'+S.mes]||'';
  $('main').innerHTML=`<h2>Resumen y conciliación · ${MESES[S.mes-1]}</h2>
  ${bloqueCat('entrada','ENTRADAS')}${bloqueCat('salida','SALIDAS')}
@@ -232,7 +235,7 @@ function restaurarRespaldo(t){try{
    S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal'},d);
    if(!S.catExtra)S.catExtra={entrada:[],salida:[]};
    if(!d.pin&&window._pinActual)S.pin=window._pinActual;
-   S.movimientos=S.movimientos.map(m=>Object.assign({anio:S.anio,concepto:''},m));
+   S.movimientos=S.movimientos.map(m=>Object.assign({anio:S.anio,concepto:''},m));normalizaMovs();
    guardar();vista='inicio';render();alert('Respaldo restaurado. Saldo final: '+money(totales(S.anio,S.mes).final))}
  }catch(_){alert('Ese texto no es un respaldo válido. Pega el respaldo completo.')}}
 function restaurarPegado(){const t=$('txtPegar').value;
