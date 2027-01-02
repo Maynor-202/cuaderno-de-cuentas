@@ -88,32 +88,32 @@ body.tema-dorado{--teal:#c9a45c;--teal2:#8f713a;--header:#211b10;--headerink:#f0
 body.tema-dorado .big{color:#e8c87e}body.tema-dorado .messel{background:#f0d99a;color:#211b10}body.tema-dorado .messel button{color:#211b10}
 body.tema-dorado .add,body.tema-dorado .primary{background:#c9a45c;color:#211b10}body.tema-dorado nav button.on{color:#e8c87e}
 body.tema-gris{--teal:#262626;--teal2:#4a4a4a;--header:#262626;--headersub:#d6d6d6;--bg:#ececec;--ink:#1c1c1c;--mut:#6e6e6e;--green:#1e7a4f;--red:#b23a2a;--line:#dddddd;--soft:#e7e7e7;--navon:#dedede;--actualbg:#e2e2e2;--entbg:#e4efe8;--salbg:#f6e7e3}
-.res-card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
-.res-head{background:var(--header);color:var(--headerink);font-size:clamp(20px,6vw,26px);font-weight:800;padding:16px 18px}
-.res-body{padding:12px 12px 14px}
-.res-ant2{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:14px;margin-bottom:10px}
-.res-ant2 .sa-label{font-weight:800;font-size:clamp(16px,5vw,20px)}
-.res-ant2 .sa-sub{color:var(--mut);font-size:.85em;margin-top:2px}
-.res-ant2 .sa-monto{font-weight:800;font-size:clamp(20px,6.4vw,28px);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
+.res-card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:0 -8px 14px}
+.res-head{background:var(--header);color:var(--headerink);font-size:clamp(23px,6.8vw,30px);font-weight:800;padding:18px 18px 20px;letter-spacing:-.01em}
+.res-body{padding:8px 8px 14px}
+.res-ant2{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:13px 14px;margin-bottom:8px}
+.res-ant2 .sa-label{font-weight:800;font-size:clamp(18px,5.4vw,22px);white-space:nowrap}
+.res-ant2 .sa-sub{color:var(--mut);font-size:clamp(13px,3.9vw,16px);margin-top:2px;white-space:nowrap}
+.res-ant2 .sa-monto{font-weight:800;font-size:clamp(24px,7.4vw,32px);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal);letter-spacing:-.02em}
 body.tema-dorado .res-ant2 .sa-monto{color:#e8c87e}
-table.resumen2{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:clamp(11.5px,3.55vw,15.5px);letter-spacing:-.01em}
-table.resumen2 th,table.resumen2 td{padding:13px 2px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden}
-table.resumen2 th:first-child,table.resumen2 td:first-child{text-align:left;padding-left:8px;width:27%}
-table.resumen2 th:nth-child(2),table.resumen2 td:nth-child(2){width:24%}
-table.resumen2 th:nth-child(3),table.resumen2 td:nth-child(3){width:24%}
-table.resumen2 th:last-child,table.resumen2 td:last-child{padding-right:8px;width:25%}
-table.resumen2 thead th{background:var(--soft);border-bottom:0;font-size:1.02em}
+table.resumen2{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:clamp(13px,3.95vw,17px);letter-spacing:-.04em}
+table.resumen2 th,table.resumen2 td{padding:14px 1px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden}
+table.resumen2 th:first-child,table.resumen2 td:first-child{text-align:left;padding-left:8px;width:24%}
+table.resumen2 th:nth-child(2),table.resumen2 td:nth-child(2){width:25%}
+table.resumen2 th:nth-child(3),table.resumen2 td:nth-child(3){width:25.5%}
+table.resumen2 th:last-child,table.resumen2 td:last-child{padding-right:8px;width:25.5%}
+table.resumen2 thead th{background:var(--soft);border-bottom:0;font-size:1.04em;padding-top:15px;padding-bottom:15px}
 table.resumen2 thead th:first-child{border-radius:10px 0 0 10px}
 table.resumen2 thead th:last-child{border-radius:0 10px 10px 0}
 table.resumen2 tr.actual td{background:var(--actualbg);font-weight:800;border-bottom:0}
 table.resumen2 tr.actual td:first-child{border-radius:10px 0 0 10px}
 table.resumen2 tr.actual td:last-child{border-radius:0 10px 10px 0}
-.res-total{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));align-items:center;gap:4px;background:var(--soft);border-radius:14px;padding:14px 10px;margin-top:12px;text-align:center}
-.res-total .rt-ico{width:40px;height:40px;border-radius:50%;background:var(--header);color:var(--headerink);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:auto}
-.res-total .rt-name{font-weight:800;line-height:1.15;font-size:clamp(13px,4vw,16px)}
-.res-total .rt-lab{font-size:clamp(11px,3.4vw,14px);font-weight:700}
-.res-total .rt-val{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(11.5px,3.6vw,16px);letter-spacing:-.02em}
-.res-total .rt-col{border-left:1px solid var(--line);padding-left:4px;min-width:0}
+.res-total{display:grid;grid-template-columns:104px repeat(3,minmax(0,1fr));align-items:center;gap:0;background:var(--actualbg);border-radius:16px;padding:16px 8px;margin-top:12px;text-align:center}
+.res-total .rt-first{display:flex;align-items:center;gap:8px;padding-left:4px;text-align:left}.res-total .rt-ico{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--header);color:var(--headerink);display:flex;align-items:center;justify-content:center}.res-total .rt-ico svg{width:25px;height:25px}
+.res-total .rt-name{font-weight:800;line-height:1.12;font-size:clamp(14px,4vw,17px)}
+.res-total .rt-lab{font-size:clamp(13px,3.9vw,16px);font-weight:700;margin-bottom:3px}
+.res-total .rt-val{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(12.5px,3.75vw,16.5px);letter-spacing:-.03em}
+.res-total .rt-col{border-left:1.5px solid color-mix(in srgb,var(--teal) 35%,transparent);padding:8px 2px;min-width:0}.res-nota-c{text-align:center;font-size:clamp(13.5px,4vw,16px);line-height:1.45;margin:14px 12px 2px}
 .cuadre .fila{padding:11px 16px}
 .cuadre .boxtot{font-size:1.02em}
 </style></head><body>
@@ -242,11 +242,11 @@ function vResumen(){const datos=MESES.map((n,i)=>{const ms=movsMes(S.anio,i+1).f
  <div class="res-ant2"><div><div class="sa-label">Saldo anterior</div><div class="sa-sub">Dinero que ya había en caja</div></div><div class="sa-monto">${money(saldoAnt)}</div></div>
  <table class="resumen2"><thead><tr><th>Mes</th><th class="ent">Entradas</th><th class="sal">Salidas</th><th>Saldo</th></tr></thead><tbody>
  ${filas}</tbody></table>
- <div class="res-total"><div><div class="rt-ico">↗</div><div class="rt-name">TOTAL<br>AÑO</div></div>
+ <div class="res-total"><div class="rt-first"><div class="rt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V13M9 20V9M14 20v-6"/><path d="M4 10l5-4 4 3 6-6"/><path d="M15 3h4v4"/></svg></div><div class="rt-name">TOTAL<br>AÑO</div></div>
  <div class="rt-col"><div class="rt-lab ent">Entradas</div><div class="rt-val ent">${money(te)}</div></div>
  <div class="rt-col"><div class="rt-lab sal">Salidas</div><div class="rt-val sal">${money(ts)}</div></div>
  <div class="rt-col"><div class="rt-lab">Saldo</div><div class="rt-val">${money(fin)}</div></div></div>
- <p class="resnota" style="text-align:center">Solo los meses con movimientos. El saldo anterior no cuenta como entrada del año.</p></div></div>`}
+ <p class="resnota res-nota-c">Solo los meses con movimientos. El saldo anterior no cuenta como entrada del año.</p></div></div>`}
 function cfgRow(t,s,fn){return`<div class="cfgrow" onclick="${fn}"><div><b>${t}</b><small>${s}</small></div><span>›</span></div>`}
 function vConfig(){window._pinActual=S.pin;window._temaResumenActual=S.temaResumen;window._temaAppActual=S.temaApp;$('main').innerHTML=`<h2>‹ Configuración</h2>
  <div class="label">GENERAL</div><div class="card">
