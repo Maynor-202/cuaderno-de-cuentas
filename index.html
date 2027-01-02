@@ -281,8 +281,8 @@ function vConfig(){window._pinActual=S.pin;window._temaResumenActual=S.temaResum
  ${cfgRow('Año',S.anio,'cfgAnio()')}
  ${cfgRow('Nombre de la congregación',esc(S.congregacion)+' · México','cfgCong()')}</div>
  <div class="label">CATEGORÍAS</div><div class="card">
- ${cfgRow('Categorías de entradas',esc(cats('entrada').map(c=>c[1]).join(', ')),'cfgCats(\'entrada\')')}
- ${cfgRow('Categorías de salidas',esc(cats('salida').map(c=>c[1]).join(', ')),'cfgCats(\'salida\')')}</div>
+ ${cfgRow('Categorías de entradas',cats('entrada').length+' categorías · tocar para editar','cfgCats(\'entrada\')')}
+ ${cfgRow('Categorías de salidas',cats('salida').length+' categorías · tocar para editar','cfgCats(\'salida\')')}</div>
  <div class="label">RESPALDO</div><div class="card">
  ${cfgRow('Exportar respaldo','Guardar una copia de las cuentas','exportar()')}
  <label class="cfgrow" for="fileImp"><div><b>Importar respaldo</b><small>Restaurar desde una copia · toca para elegir el archivo</small></div><span>›</span></label>
