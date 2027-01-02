@@ -2,14 +2,15 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cuaderno de Cuentas</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#074a52">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" id="metaTheme" content="#074a52">
 <link rel="apple-touch-icon" href="icono-192.png">
 <style>
 :root{--teal:#074a52;--teal2:#0b5d66;--bg:#e9f0ef;--card:#fff;--ink:#17323a;--mut:#6b7f88;--green:#12805c;--red:#c2512f;--line:#e2eaea;--goldbg:#fff6dd;--gold:#8a6100;--header:#074a52;--headerink:#fff;--headersub:#cfe6e1;--soft:#e6f0ee;--navon:#d9ece8;--actualbg:#dff0e9;--entbg:#e2f2ec;--salbg:#fae9e3}
 body.oscuro{--bg:#10222a;--card:#1a323d;--ink:#eef6f6;--mut:#a9bfc6;--line:#2b4854;--goldbg:#3a331c;--gold:#f0cf7a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
 body.grande{font-size:19px}
-header{background:var(--header);color:var(--headerink);padding:18px 18px 16px;position:relative}
+header{background:var(--header);color:var(--headerink);padding:calc(18px + env(safe-area-inset-top)) 18px 16px;position:relative}
+#headText{visibility:hidden}body.en-config #headText{visibility:visible}
 .kicker{letter-spacing:.08em;font-size:.78em;color:var(--headersub);font-weight:700}
 h1{margin:4px 48px 2px 0;font-size:1.55em;line-height:1.15}
 .sub{color:var(--headersub)}.gear{position:absolute;top:14px;right:14px;background:none;border:0;color:var(--headerink);font-size:30px;cursor:pointer;line-height:1}
@@ -142,7 +143,7 @@ body.tema-azul .res-total .rt-ico{background:#144a7a}body.tema-azulfin .res-tota
 <div id="lock"><div class="box"><h1 style="margin:0">Cuaderno de Cuentas</h1><p>Escribe tu PIN</p>
 <input id="pinIn" type="password" inputmode="numeric" maxlength="8"><p id="pinErr"></p>
 <button class="add" style="background:#fff;color:var(--teal);width:100%;margin-top:12px" onclick="desbloquear()">Entrar</button></div></div>
-<header><div class="kicker">CUADERNO DE CUENTAS</div><h1 id="hCong"></h1><div class="sub">Congregación · México</div>
+<header><!-- Espacio libre arriba (1, 2, 3): funciones después --><div id="headText" aria-hidden="true"><div class="kicker">CUADERNO DE CUENTAS</div><h1 id="hCong"></h1><div class="sub">Congregación · México</div></div>
 <button class="gear" title="Configuración" onclick="ir('config')">⚙</button>
 <div class="mesbar"><div class="messel"><button onclick="cambiaMes(-1)">◀</button><span id="hMes"></span><button onclick="cambiaMes(1)">▶</button></div>
 <div class="aniochip" id="hAnio"></div></div></header>
@@ -194,6 +195,10 @@ function render(){
  ['azul','azulfin','dorado','gris'].forEach(t=>document.body.classList.toggle('tema-'+t,S.temaApp===t));
  S.temaResumen=S.temaApp;
  document.body.classList.toggle('grande',S.letra==='grande');
+ document.body.classList.toggle('en-config',vista==='config');
+ $('headText').setAttribute('aria-hidden',vista==='config'?'false':'true');
+ const colorCinta={verde:'#074a52',azul:'#144a7a',azulfin:'#0b2e59',dorado:'#211b10',gris:'#262626'}[S.temaApp]||'#074a52';
+ $('metaTheme').setAttribute('content',colorCinta);document.documentElement.style.background=colorCinta;
  $('hCong').textContent=S.congregacion;$('hMes').textContent=MESES[S.mes-1]+' '+S.anio;$('hAnio').textContent=S.anio;
  const nav=[['inicio','⌂','Inicio'],['meses','▦','Meses'],['cuadre','✓','Cuadre'],['resumen','☰','Resumen']];
  $('nav').innerHTML=nav.map(n=>`<button class="${vista===n[0]?'on':''}" onclick="ir('${n[0]}')"><span class="ic">${n[1]}</span>${n[2]}</button>`).join('');
