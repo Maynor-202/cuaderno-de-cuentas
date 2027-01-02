@@ -32,6 +32,16 @@ h2{font-size:1.25em;margin:18px 0 10px}
 .add{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
 .mov{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .mov:last-child{border:0}.fecha{color:var(--mut);font-size:.85em}.conc{font-weight:600}
+.box{background:var(--card);border-radius:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.boxhead{padding:12px 16px;font-weight:800;letter-spacing:.06em;font-size:.9em}
+.boxhead.ent{background:#e2f2ec;color:var(--green)}
+.boxhead.sal{background:#fae9e3;color:var(--red)}
+body.oscuro .boxhead.ent{background:#173d33}body.oscuro .boxhead.sal{background:#472a20}
+.fila{display:grid;grid-template-columns:1fr 122px;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+.fila .conc{line-height:1.25}.fila .fecha{margin-top:2px}
+.fila .monto{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.boxtot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:2px solid var(--line);font-weight:800}
+.boxtot .monto{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{text-align:center;color:var(--mut);padding:22px 8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;color:var(--mut);font:inherit;font-weight:700;padding:8px 2px;border-radius:14px;cursor:pointer}
@@ -108,13 +118,24 @@ function render(){
  $('nav').innerHTML=nav.map(n=>`<button class="${vista===n[0]?'on':''}" onclick="ir('${n[0]}')"><span class="ic">${n[1]}</span>${n[2]}</button>`).join('');
  ({inicio:vInicio,meses:vMeses,cuadre:vCuadre,resumen:vResumen,config:vConfig}[vista])();
 }
-function listaMovs(ms){if(!ms.length)return`<div class="card empty">Aún no hay movimientos en ${MESES[S.mes-1].toLowerCase()}</div>`;
- return`<div class="card">`+ms.map(m=>{const cat=catNombre(tipoMov(m),catMov(m)),conc=(m.concepto||'').trim();
- return`<div class="mov" onclick="editar('${m.id}')"><div><div class="conc">${esc(conc||cat)}</div>
- <div class="fecha">${esc(m.fecha)}${conc&&conc!==cat?' · '+esc(cat):''}</div></div>
- <b class="${tipoMov(m)==='entrada'?'ent':'sal'}">${tipoMov(m)==='entrada'?'+':'−'} ${money(m.monto)}</b></div>`}).join('')+`</div>`}
+function ordenMov(m){const t=tipoMov(m),i=cats(t).findIndex(c=>c[0]===catMov(m));
+ return(t==='entrada'?0:100)+(i<0?99:i)}
+function fechaMov(m){const f=String(m.fecha||''),p=f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+ if(p)return(+p[3]<100?2000+ +p[3]:+p[3])*10000+ +p[2]*100+ +p[1];
+ const d=f.match(/\d{1,2}/);return d?+d[0]:0}
+function listaMovs(ms0){if(!ms0.length)return`<div class="card empty">Aún no hay movimientos en ${MESES[S.mes-1].toLowerCase()}</div>`;
+ const ms=ms0.map((m,i)=>[m,i]).sort((a,b)=>ordenMov(a[0])-ordenMov(b[0])||fechaMov(a[0])-fechaMov(b[0])||String(a[0].id||'').localeCompare(String(b[0].id||''))||a[1]-b[1]).map(x=>x[0]);
+ const caja=(tipo,titulo,icono,totalLabel)=>{const rows=ms.filter(m=>tipoMov(m)===tipo);
+  const tot=rows.reduce((a,m)=>a+ +m.monto,0),cls=tipo==='entrada'?'ent':'sal',signo=tipo==='entrada'?'+':'−';
+  return`<div class="box"><div class="boxhead ${cls}">${icono} ${titulo}</div>`+
+  (rows.length?rows.map(m=>{const cat=catNombre(tipo,catMov(m)),conc=(m.concepto||'').trim();
+   return`<div class="fila" onclick="editar('${m.id}')"><div><div class="conc">${esc(conc||cat)}</div>
+   <div class="fecha">${esc(m.fecha)}${conc&&conc!==cat?' · '+esc(cat):''}</div></div>
+   <div class="monto ${cls}">${signo} ${money(m.monto)}</div></div>`}).join('')
+   :`<div class="fila" style="cursor:default"><div class="fecha">Sin movimientos</div><div class="monto">$0.00</div></div>`)+
+  `<div class="boxtot"><span>${totalLabel}</span><span class="monto ${cls}">${money(tot)}</span></div></div>`};
+ return caja('entrada','ENTRADAS','↓','Total entradas')+caja('salida','SALIDAS','↑','Total salidas')}
 function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
- const om=ms.filter(m=>tipoMov(m)==='entrada'&&catMov(m)==='om').reduce((a,m)=>a+ +m.monto,0);
  const omDep=ms.filter(m=>tipoMov(m)==='salida'&&catMov(m)==='om-caja').reduce((a,m)=>a+ +m.monto,0);
  const cong=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='cong').reduce((a,m)=>a+ +m.monto,0);
  const otros=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='otros-in').reduce((a,m)=>a+ +m.monto,0);
@@ -127,10 +148,6 @@ function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
  <div class="amt ent">${money(t.ent)}</div></div>
  <div class="card"><span class="dot" style="background:var(--red)">↑</span><b>SALIDAS</b>
  <div class="amt sal">${money(t.sal)}</div></div></div>
- <div class="card om"><div class="label">OBRA MUNDIAL</div>
- <div class="row"><span>Donaciones (Caja)</span><b>${money(om)}</b></div>
- <div class="row"><span>Depositado de la caja</span><b>${money(omDep)}</b></div>
- <div class="fecha">Se deposita completa · no se toca</div></div>
  <div class="row" style="align-items:center"><h2 style="margin:0">Movimientos del mes</h2>
  <button class="add" onclick="editar()">+ Agregar</button></div><div style="height:10px"></div>
  ${listaMovs(ms)}
