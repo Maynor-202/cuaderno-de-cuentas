@@ -54,7 +54,16 @@ th:first-child,td:first-child{text-align:left;padding-left:6px}th:last-child,td:
 th{letter-spacing:.04em;font-size:.86em}tr.actual td{background:#e2f2ec;font-weight:700}
 body.oscuro tr.actual td{background:#173d33}
 tr.saldoant td{background:var(--bg);color:var(--mut);font-weight:700}
-tr.totalanio td{border-top:2px solid var(--line);border-bottom:0;font-weight:800;padding-top:12px}
+tr.totalanio td{border-top:2px solid var(--line);border-bottom:0;font-weight:800;padding-top:16px;padding-bottom:6px}
+.saldoant-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:15px 14px;margin-bottom:10px}
+.saldoant-top .sa-label{font-weight:800}
+.saldoant-top .sa-sub{color:var(--mut);font-size:.85em;margin-top:2px}
+.saldoant-top .sa-monto{font-weight:800;font-size:1.15em;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.resumen{font-size:.95em}
+table.resumen th{padding:11px 3px}
+table.resumen td{padding:14px 3px}
+table.resumen th:first-child,table.resumen td:first-child{padding-left:8px}
+table.resumen th:last-child,table.resumen td:last-child{padding-right:8px}
 .resnota{color:var(--mut);font-size:.86em;margin:10px 2px 0;line-height:1.4}
 .cfgrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .cfgrow:last-child{border:0}.cfgrow small{color:var(--mut);display:block;margin-top:2px}
@@ -98,6 +107,7 @@ normalizaMovs();guardar();
 let vista='inicio';
 const $=id=>document.getElementById(id);
 const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=n=>Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function guardar(){localStorage.setItem(KEY,JSON.stringify(S))}
 function cats(tipo){return [...CAT0[tipo],...(S.catExtra[tipo]||[])]}
@@ -190,10 +200,11 @@ function vResumen(){const datos=MESES.map((n,i)=>{const ms=movsMes(S.anio,i+1).f
  const fin=totales(S.anio,12).final;
  const filas=datos.map(d=>`<tr class="${d.mes===S.mes?'actual':''}" onclick="irMes(${d.mes})"><td>${d.n}</td><td class="ent">${money(d.ent)}</td><td class="sal">${money(d.sal)}</td><td><b>${money(d.final)}</b></td></tr>`).join('');
  $('main').innerHTML=`<h2>Resumen del año ${S.anio}</h2><div class="card">
- <table><tr><th>Mes</th><th class="ent">Entradas</th><th class="sal">Salidas</th><th>Saldo</th></tr>
- <tr class="saldoant"><td>Saldo anterior</td><td></td><td></td><td>${money(saldoAnt)}</td></tr>${filas}
+ <div class="saldoant-top"><div><div class="sa-label">Saldo anterior</div><div class="sa-sub">Dinero que ya había en caja</div></div><div class="sa-monto">${money(saldoAnt)}</div></div>
+ <table class="resumen"><tr><th>Mes</th><th class="ent">Entradas</th><th class="sal">Salidas</th><th>Saldo</th></tr>
+ ${filas}
  <tr class="totalanio"><td>TOTAL AÑO</td><td class="ent">${money(te)}</td><td class="sal">${money(ts)}</td><td>${money(fin)}</td></tr></table>
- <p class="resnota">Solo los meses con movimientos. El saldo anterior es el dinero que ya había en caja y no cuenta como entrada del año.</p></div>`}
+ <p class="resnota">Solo los meses con movimientos. El saldo anterior no cuenta como entrada del año.</p></div>`}
 function cfgRow(t,s,fn){return`<div class="cfgrow" onclick="${fn}"><div><b>${t}</b><small>${s}</small></div><span>›</span></div>`}
 function vConfig(){window._pinActual=S.pin;$('main').innerHTML=`<h2>‹ Configuración</h2>
  <div class="label">GENERAL</div><div class="card">
