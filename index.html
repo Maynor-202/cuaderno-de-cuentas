@@ -76,6 +76,7 @@ label.f{display:block;margin:12px 0 4px;font-weight:700}
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
 .btns{display:flex;gap:10px;margin-top:18px}.btns button{flex:1;padding:12px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
 .primary{background:var(--teal);color:#fff}.ghost{background:var(--bg);color:var(--ink)}.danger{background:#f7e3dc;color:var(--red)}
+.catlist{border-top:1px solid var(--line);margin-top:8px}.catrow{width:100%;display:flex;align-items:center;gap:10px;padding:11px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.catrow span:first-child{flex:1;min-width:0;line-height:1.25}.catrow .lapiz{color:var(--mut);font-size:1.05em;line-height:1}.catnueva{width:100%;margin-top:14px;padding:11px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--teal);font:inherit;font-weight:700;cursor:pointer}body.oscuro .catnueva{color:#7fd6c9}.catrow:focus-visible{outline:2px solid var(--navon);outline-offset:-2px;border-radius:8px}
 #lock{position:fixed;inset:0;background:var(--teal);color:#fff;display:none;align-items:center;justify-content:center;z-index:9}
 #lock .box{width:min(88vw,340px);text-align:center}
 #lock input{text-align:center;font-size:1.4em;letter-spacing:.4em}
@@ -294,7 +295,7 @@ function vConfig(){window._pinActual=S.pin;window._temaResumenActual=S.temaResum
  ${cfgRow('Apariencia',(S.tema==='oscuro'?'Tema oscuro':'Tema verde azulado')+' · letra '+S.letra,'cfgApariencia()')}
  ${cfgRow('Tema de la app',TEMAS_APP[S.temaApp]||TEMAS_APP.verde,'cfgTemaApp()')}</div>
  <p class="fecha" style="text-align:center">Solo tú ves estas cuentas en tu teléfono.</p>`}
-function dlg(html){const d=$('dlg');d.innerHTML=html;d.showModal()}
+function dlg(html){const d=$('dlg');d.innerHTML=html;if(!d.open)d.showModal()}
 function cerrar(){$('dlg').close()}
 function editar(id){const m=id?S.movimientos.find(x=>x.id===id):{fecha:'',concepto:'',tipo:'entrada',categoria:'cong',monto:''};
  const concIni=(m.concepto||'').trim()===catNombre(tipoMov(m),catMov(m))?'':(m.concepto||'');
@@ -332,26 +333,45 @@ function cfgCong(){dlg(`<h2 style="margin-top:0">Nombre de la congregación</h2>
  <button class="primary" onclick="S.congregacion=document.getElementById('fCong').value.trim()||S.congregacion;guardar();cerrar();render()">Guardar</button></div>`)}
 function cfgCats(tipo){if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catNombres)S.catNombres={entrada:{},salida:{}};
  dlg(`<h2 style="margin-top:0">Categorías de ${tipo}s</h2>
- <p class="fecha">Toca un nombre para cambiarlo. Los movimientos y los totales no cambian.</p>`+
- cats(tipo).map(c=>`<label class="f">Nombre de la categoría</label>
- <div style="display:flex;gap:8px;align-items:center"><input class="fCatNombre" data-id="${esc(c[0])}" value="${esc(c[1])}" aria-label="Nombre de la categoría" style="flex:1;min-width:0">
- ${(S.catExtra[tipo]||[]).some(x=>x[0]===c[0])?`<button class="danger" style="border:0;border-radius:8px;padding:10px" onclick="quitaCat('${tipo}','${c[0]}')">Quitar</button>`:''}</div>`).join('')+
- `<label class="f">Nueva categoría (opcional)</label><input id="fNuevaCat" placeholder="Escribe un nombre nuevo">
- <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
- <button class="primary" onclick="guardarCats('${tipo}')">Guardar</button></div>`)}
-function guardarCats(tipo){if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catNombres)S.catNombres={entrada:{},salida:{}};
- const inputs=[...document.querySelectorAll('.fCatNombre')];
- if(inputs.some(i=>!i.value.trim())){alert('Ninguna categoría puede quedar sin nombre.');return}
- if(!S.catNombres[tipo])S.catNombres[tipo]={};
- inputs.forEach(i=>{S.catNombres[tipo][i.dataset.id]=i.value.trim();
-  const extra=(S.catExtra[tipo]||[]).find(c=>c[0]===i.dataset.id);if(extra)extra[1]=i.value.trim()});
- const nueva=$('fNuevaCat').value.trim();
- if(nueva){if(!S.catExtra[tipo])S.catExtra[tipo]=[];S.catExtra[tipo].push(['x'+Date.now(),nueva])}
- guardar();cerrar();render()}
-function agregaCat(tipo){guardarCats(tipo)}
+ <p class="fecha">Toca una categoría para cambiar su nombre. Los movimientos y los totales no cambian.</p>
+ <div class="catlist">`+
+ cats(tipo).map(c=>`<button type="button" class="catrow" data-cat-id="${esc(c[0])}" aria-label="Editar ${esc(c[1])}"><span>${esc(c[1])}</span><span class="lapiz" aria-hidden="true">✎</span></button>`).join('')+
+ `</div><button type="button" class="catnueva" id="btnNuevaCat">＋ Nueva categoría</button>
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cerrar</button></div>`);
+ document.querySelectorAll('.catrow').forEach(b=>b.onclick=()=>editaCat(tipo,b.dataset.catId));
+ $('btnNuevaCat').onclick=()=>nuevaCat(tipo)}
+function editaCat(tipo,id){const c=cats(tipo).find(x=>x[0]===id);if(!c)return;
+ const extra=(S.catExtra[tipo]||[]).some(x=>x[0]===id);
+ dlg(`<h2 style="margin-top:0">Editar categoría</h2>
+ <label class="f" for="fCatNombre">Nombre</label><input id="fCatNombre" value="${esc(c[1])}">
+ ${extra?`<button type="button" class="danger" id="btnQuitaCat" style="width:100%;margin-top:12px;padding:11px;border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer">Quitar categoría</button>`:''}
+ <div class="btns"><button class="ghost" id="btnCancelaCat">Cancelar</button>
+ <button class="primary" id="btnGuardaCat">Guardar</button></div>`);
+ $('btnCancelaCat').onclick=()=>cfgCats(tipo);
+ $('btnGuardaCat').onclick=()=>guardarUnaCat(tipo,id);
+ if(extra)$('btnQuitaCat').onclick=()=>quitaCat(tipo,id);
+ setTimeout(()=>$('fCatNombre').focus(),50)}
+function guardarUnaCat(tipo,id){const nombre=$('fCatNombre').value.trim();
+ if(!nombre){alert('La categoría no puede quedar sin nombre.');return}
+ if(!S.catNombres)S.catNombres={entrada:{},salida:{}};if(!S.catNombres[tipo])S.catNombres[tipo]={};
+ S.catNombres[tipo][id]=nombre;
+ const extra=(S.catExtra[tipo]||[]).find(c=>c[0]===id);if(extra)extra[1]=nombre;
+ guardar();render();cfgCats(tipo)}
+function nuevaCat(tipo){
+ dlg(`<h2 style="margin-top:0">Nueva categoría</h2>
+ <label class="f" for="fNuevaCat">Nombre</label><input id="fNuevaCat" placeholder="Escribe un nombre nuevo">
+ <div class="btns"><button class="ghost" id="btnCancelaCat">Cancelar</button>
+ <button class="primary" id="btnGuardaCat">Guardar</button></div>`);
+ $('btnCancelaCat').onclick=()=>cfgCats(tipo);
+ $('btnGuardaCat').onclick=()=>guardarNuevaCat(tipo);
+ setTimeout(()=>$('fNuevaCat').focus(),50)}
+function guardarNuevaCat(tipo){const nombre=$('fNuevaCat').value.trim();
+ if(!nombre){alert('Escribe un nombre para la categoría.');return}
+ if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catExtra[tipo])S.catExtra[tipo]=[];
+ S.catExtra[tipo].push(['x'+Date.now(),nombre]);guardar();render();cfgCats(tipo)}
 function quitaCat(tipo,id){if(!confirm('¿Quitar esta categoría? Los movimientos ya guardados no se borran.'))return;
  S.catExtra[tipo]=(S.catExtra[tipo]||[]).filter(c=>c[0]!==id);
- if(S.catNombres&&S.catNombres[tipo])delete S.catNombres[tipo][id];guardar();cfgCats(tipo)}
+ if(S.catNombres&&S.catNombres[tipo])delete S.catNombres[tipo][id];guardar();render();cfgCats(tipo)}
 function exportar(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='respaldo-cuaderno-cuentas.json';a.click();URL.revokeObjectURL(a.href)}
