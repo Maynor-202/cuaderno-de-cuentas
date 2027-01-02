@@ -49,8 +49,13 @@ nav button.on{background:#d9ece8;color:var(--teal)}nav .ic{display:block;font-si
 .meses{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mescard{background:var(--card);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent}
 .mescard.on{border-color:var(--teal)}
-table{width:100%;border-collapse:collapse;font-size:.94em}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
+table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}th,td{padding:9px 2px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:6px}th:last-child,td:last-child{padding-right:6px}
+th{letter-spacing:.04em;font-size:.86em}tr.actual td{background:#e2f2ec;font-weight:700}
+body.oscuro tr.actual td{background:#173d33}
+tr.saldoant td{background:var(--bg);color:var(--mut);font-weight:700}
+tr.totalanio td{border-top:2px solid var(--line);border-bottom:0;font-weight:800;padding-top:12px}
+.resnota{color:var(--mut);font-size:.86em;margin:10px 2px 0;line-height:1.4}
 .cfgrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .cfgrow:last-child{border:0}.cfgrow small{color:var(--mut);display:block;margin-top:2px}
 label.cfgrow{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -174,12 +179,21 @@ function vCuadre(){const t=totales(S.anio,S.mes),nota=S.notas[S.anio+'-'+S.mes]|
  <div class="card"><div class="label">NOTAS DEL MES</div>
  <p class="nota">${esc(nota)||'Sin notas.'}</p>
  <button class="add" onclick="editarNota()">Editar nota</button></div>`}
-function vResumen(){let te=0,ts=0;const filas=MESES.map((n,i)=>{const t=totales(S.anio,i+1);te+=t.ent;ts+=t.sal;
- return`<tr onclick="irMes(${i+1})"><td>${n}</td><td>${money(t.ent)}</td><td>${money(t.sal)}</td><td><b>${money(t.final)}</b></td></tr>`}).join('');
+function esSaldoInicial(m){return tipoMov(m)==='entrada'&&catMov(m)==='otros-in'&&/^saldo anterior/i.test((m.concepto||'').trim())}
+function vResumen(){const datos=MESES.map((n,i)=>{const ms=movsMes(S.anio,i+1).filter(m=>!esSaldoInicial(m));
+  const ent=ms.filter(m=>tipoMov(m)==='entrada').reduce((a,m)=>a+ +m.monto,0);
+  const sal=ms.filter(m=>tipoMov(m)==='salida').reduce((a,m)=>a+ +m.monto,0);
+  return{n,mes:i+1,ent,sal,final:totales(S.anio,i+1).final,tiene:ms.length>0}}).filter(d=>d.tiene);
+ if(!datos.length){$('main').innerHTML=`<h2>Resumen del año ${S.anio}</h2><div class="card empty">Aún no hay movimientos en ${S.anio}</div>`;return}
+ const saldoAnt=totales(S.anio,datos[0].mes).ant;
+ const te=datos.reduce((a,d)=>a+d.ent,0),ts=datos.reduce((a,d)=>a+d.sal,0);
  const fin=totales(S.anio,12).final;
+ const filas=datos.map(d=>`<tr class="${d.mes===S.mes?'actual':''}" onclick="irMes(${d.mes})"><td>${d.n}</td><td class="ent">${money(d.ent)}</td><td class="sal">${money(d.sal)}</td><td><b>${money(d.final)}</b></td></tr>`).join('');
  $('main').innerHTML=`<h2>Resumen del año ${S.anio}</h2><div class="card">
- <table><tr><th>Mes</th><th>Entradas</th><th>Salidas</th><th>Saldo</th></tr>${filas}
- <tr><td><b>TOTAL DEL AÑO</b></td><td><b>${money(te)}</b></td><td><b>${money(ts)}</b></td><td><b>${money(fin)}</b></td></tr></table></div>`}
+ <table><tr><th>Mes</th><th class="ent">Entradas</th><th class="sal">Salidas</th><th>Saldo</th></tr>
+ <tr class="saldoant"><td>Saldo anterior</td><td></td><td></td><td>${money(saldoAnt)}</td></tr>${filas}
+ <tr class="totalanio"><td>TOTAL AÑO</td><td class="ent">${money(te)}</td><td class="sal">${money(ts)}</td><td>${money(fin)}</td></tr></table>
+ <p class="resnota">Solo los meses con movimientos. El saldo anterior es el dinero que ya había en caja y no cuenta como entrada del año.</p></div>`}
 function cfgRow(t,s,fn){return`<div class="cfgrow" onclick="${fn}"><div><b>${t}</b><small>${s}</small></div><span>›</span></div>`}
 function vConfig(){window._pinActual=S.pin;$('main').innerHTML=`<h2>‹ Configuración</h2>
  <div class="label">GENERAL</div><div class="card">
