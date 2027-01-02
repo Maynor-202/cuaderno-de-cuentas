@@ -120,9 +120,9 @@ table.resumen2 tr.actual td:last-child{border-radius:0 8px 8px 0}
 body.tema-dorado .res-total{background:#332a18;color:#f2ead8}body.tema-azul .res-total{background:#dbeaf7}body.tema-azulfin .res-total{background:#dbeafe;color:#102a43}body.tema-gris .res-total{background:#e2e2e2}
 .res-total .rt-first{display:flex;align-items:center;gap:8px;padding-left:6px;text-align:left}.res-total .rt-ico{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#005655;color:#fff;display:flex;align-items:center;justify-content:center}.res-total .rt-ico svg{width:24px;height:24px}
 body.tema-azul .res-total .rt-ico{background:#144a7a}body.tema-azulfin .res-total .rt-ico{background:#0b2e59}body.tema-dorado .res-total .rt-ico{background:#c9a45c;color:#211b10}body.tema-gris .res-total .rt-ico{background:#262626}
-.res-total .rt-name{font-weight:800;line-height:1.12;font-size:clamp(13px,3.7vw,16px)}
-.res-total .rt-lab{font-size:clamp(11.5px,3.3vw,14px);font-weight:600;margin-bottom:2px}
-.res-total .rt-val{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(11.5px,3.45vw,15px);letter-spacing:-.03em}
+.res-total .rt-name{font-weight:800;line-height:1.12;font-size:clamp(14px,4vw,17px)}
+.res-total .rt-lab{font-size:clamp(12.5px,3.6vw,15px);font-weight:600;margin-bottom:2px}
+.res-total .rt-val{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(13px,3.9vw,17px);letter-spacing:-.04em}
 .res-total .rt-col{border-left:1.5px solid rgba(0,86,86,.35);padding:6px 2px;min-width:0}.res-nota-c{text-align:center;font-size:clamp(12.5px,3.55vw,14.5px);line-height:1.4;margin:7px 14px 1px;color:#5f7378}
 .res-grafica{margin:14px 4px 4px}
 .res-grafica h3{margin:0 0 3px;font-size:15px;color:#0b2e59}
@@ -163,8 +163,9 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.movimientos){S={anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',
 movimientos:SEMILLA.movimientos.map(m=>({...m,anio:2026})),
 notas:Object.fromEntries(Object.entries(SEMILLA.notas).map(([k,v])=>['2026-'+k,v])),
-catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'verde',temaApp:'verde'};guardar()}
+catExtra:{entrada:[],salida:[]},catNombres:{entrada:{},salida:{}},pin:null,tema:'verde',letra:'normal',temaResumen:'verde',temaApp:'verde'};guardar()}
 S.temaApp=MAPA_TEMA[S.temaApp]||MAPA_TEMA[S.temaResumen]||'verde';S.temaResumen=S.temaApp;
+if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catNombres)S.catNombres={entrada:{},salida:{}};
 normalizaMovs();guardar();
 let vista='inicio';
 const $=id=>document.getElementById(id);
@@ -172,7 +173,7 @@ const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,
 const num=n=>Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function guardar(){localStorage.setItem(KEY,JSON.stringify(S))}
-function cats(tipo){return [...CAT0[tipo],...(S.catExtra[tipo]||[])]}
+function cats(tipo){const nombres=(S.catNombres&&S.catNombres[tipo])||{};return [...CAT0[tipo],...((S.catExtra&&S.catExtra[tipo])||[])].map(c=>[c[0],nombres[c[0]]||c[1]])}
 function tipoMov(m){if(m.tipo==='entrada'||m.tipo==='salida')return m.tipo;if(CAT0.salida.some(c=>c[0]===m.categoria))return'salida';return'entrada'}
 function catMov(m){const t=tipoMov(m);if(t==='salida'&&m.categoria==='om')return'om-caja';if(t==='entrada'&&m.categoria==='om-caja')return'om';return m.categoria}
 function normalizaMovs(){const vistos=new Map();(S.movimientos||[]).forEach(m=>{m.categoria=catMov(m);vistos.set(m.id||JSON.stringify(m),m)});S.movimientos=[...vistos.values()]}
@@ -280,8 +281,8 @@ function vConfig(){window._pinActual=S.pin;window._temaResumenActual=S.temaResum
  ${cfgRow('Año',S.anio,'cfgAnio()')}
  ${cfgRow('Nombre de la congregación',esc(S.congregacion)+' · México','cfgCong()')}</div>
  <div class="label">CATEGORÍAS</div><div class="card">
- ${cfgRow('Categorías de entradas','Obra Mundial, Congregación, Otros','cfgCats("entrada")')}
- ${cfgRow('Categorías de salidas','Resolución, mantenimiento, otros','cfgCats("salida")')}</div>
+ ${cfgRow('Categorías de entradas',esc(cats('entrada').map(c=>c[1]).join(', ')),'cfgCats(\'entrada\')')}
+ ${cfgRow('Categorías de salidas',esc(cats('salida').map(c=>c[1]).join(', ')),'cfgCats(\'salida\')')}</div>
  <div class="label">RESPALDO</div><div class="card">
  ${cfgRow('Exportar respaldo','Guardar una copia de las cuentas','exportar()')}
  <label class="cfgrow" for="fileImp"><div><b>Importar respaldo</b><small>Restaurar desde una copia · toca para elegir el archivo</small></div><span>›</span></label>
@@ -329,15 +330,28 @@ function cfgAnio(){dlg(`<h2 style="margin-top:0">Año</h2><input id="fAnio" type
 function cfgCong(){dlg(`<h2 style="margin-top:0">Nombre de la congregación</h2><input id="fCong" value="${esc(S.congregacion)}">
  <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
  <button class="primary" onclick="S.congregacion=document.getElementById('fCong').value.trim()||S.congregacion;guardar();cerrar();render()">Guardar</button></div>`)}
-function cfgCats(tipo){dlg(`<h2 style="margin-top:0">Categorías de ${tipo}s</h2>`+
- cats(tipo).map(c=>`<div class="cfgrow"><span>${esc(c[1])}</span>
- ${(S.catExtra[tipo]||[]).some(x=>x[0]===c[0])?`<button class="danger" style="border:0;border-radius:8px;padding:6px 10px" onclick="quitaCat('${tipo}','${c[0]}')">Quitar</button>`:''}</div>`).join('')+
- `<label class="f">Nueva categoría</label><input id="fNuevaCat">
- <div class="btns"><button class="ghost" onclick="cerrar()">Cerrar</button>
- <button class="primary" onclick="agregaCat('${tipo}')">Agregar</button></div>`)}
-function agregaCat(tipo){const n=$('fNuevaCat').value.trim();if(!n)return;
- S.catExtra[tipo].push(['x'+Date.now(),n]);guardar();cfgCats(tipo)}
-function quitaCat(tipo,id){S.catExtra[tipo]=S.catExtra[tipo].filter(c=>c[0]!==id);guardar();cfgCats(tipo)}
+function cfgCats(tipo){if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catNombres)S.catNombres={entrada:{},salida:{}};
+ dlg(`<h2 style="margin-top:0">Categorías de ${tipo}s</h2>
+ <p class="fecha">Toca un nombre para cambiarlo. Los movimientos y los totales no cambian.</p>`+
+ cats(tipo).map(c=>`<label class="f">Nombre de la categoría</label>
+ <div style="display:flex;gap:8px;align-items:center"><input class="fCatNombre" data-id="${esc(c[0])}" value="${esc(c[1])}" aria-label="Nombre de la categoría" style="flex:1;min-width:0">
+ ${(S.catExtra[tipo]||[]).some(x=>x[0]===c[0])?`<button class="danger" style="border:0;border-radius:8px;padding:10px" onclick="quitaCat('${tipo}','${c[0]}')">Quitar</button>`:''}</div>`).join('')+
+ `<label class="f">Nueva categoría (opcional)</label><input id="fNuevaCat" placeholder="Escribe un nombre nuevo">
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="guardarCats('${tipo}')">Guardar</button></div>`)}
+function guardarCats(tipo){if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catNombres)S.catNombres={entrada:{},salida:{}};
+ const inputs=[...document.querySelectorAll('.fCatNombre')];
+ if(inputs.some(i=>!i.value.trim())){alert('Ninguna categoría puede quedar sin nombre.');return}
+ if(!S.catNombres[tipo])S.catNombres[tipo]={};
+ inputs.forEach(i=>{S.catNombres[tipo][i.dataset.id]=i.value.trim();
+  const extra=(S.catExtra[tipo]||[]).find(c=>c[0]===i.dataset.id);if(extra)extra[1]=i.value.trim()});
+ const nueva=$('fNuevaCat').value.trim();
+ if(nueva){if(!S.catExtra[tipo])S.catExtra[tipo]=[];S.catExtra[tipo].push(['x'+Date.now(),nueva])}
+ guardar();cerrar();render()}
+function agregaCat(tipo){guardarCats(tipo)}
+function quitaCat(tipo,id){if(!confirm('¿Quitar esta categoría? Los movimientos ya guardados no se borran.'))return;
+ S.catExtra[tipo]=(S.catExtra[tipo]||[]).filter(c=>c[0]!==id);
+ if(S.catNombres&&S.catNombres[tipo])delete S.catNombres[tipo][id];guardar();cfgCats(tipo)}
 function exportar(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='respaldo-cuaderno-cuentas.json';a.click();URL.revokeObjectURL(a.href)}
@@ -345,8 +359,8 @@ function restaurarRespaldo(t){try{
   t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
   const d=JSON.parse(t);if(!d||!Array.isArray(d.movimientos))throw 0;
   if(confirm('¿Restaurar este respaldo? Reemplaza los datos actuales.')){
-   S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'verde',temaApp:'verde'},d);
-   if(!S.catExtra)S.catExtra={entrada:[],salida:[]};
+   S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},catNombres:{entrada:{},salida:{}},pin:null,tema:'verde',letra:'normal',temaResumen:'verde',temaApp:'verde'},d);
+   if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catNombres)S.catNombres={entrada:{},salida:{}};
    if(!d.pin&&window._pinActual)S.pin=window._pinActual;
    S.temaApp=MAPA_TEMA[d.temaApp]||MAPA_TEMA[d.temaResumen]||MAPA_TEMA[window._temaAppActual]||'verde';S.temaResumen=S.temaApp;
    S.movimientos=S.movimientos.map(m=>Object.assign({anio:S.anio,concepto:''},m));normalizaMovs();
