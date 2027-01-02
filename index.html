@@ -5,14 +5,14 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#074a52">
 <link rel="apple-touch-icon" href="icono-192.png">
 <style>
-:root{--teal:#074a52;--teal2:#0b5d66;--bg:#e9f0ef;--card:#fff;--ink:#17323a;--mut:#6b7f88;--green:#12805c;--red:#c2512f;--line:#e2eaea;--goldbg:#fff6dd;--gold:#8a6100}
+:root{--teal:#074a52;--teal2:#0b5d66;--bg:#e9f0ef;--card:#fff;--ink:#17323a;--mut:#6b7f88;--green:#12805c;--red:#c2512f;--line:#e2eaea;--goldbg:#fff6dd;--gold:#8a6100;--header:#074a52;--headerink:#fff;--headersub:#cfe6e1;--soft:#e6f0ee;--navon:#d9ece8;--actualbg:#dff0e9;--entbg:#e2f2ec;--salbg:#fae9e3}
 body.oscuro{--bg:#10222a;--card:#1a323d;--ink:#eef6f6;--mut:#a9bfc6;--line:#2b4854;--goldbg:#3a331c;--gold:#f0cf7a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
 body.grande{font-size:19px}
-header{background:var(--teal);color:#fff;padding:18px 18px 16px;position:relative}
-.kicker{letter-spacing:.08em;font-size:.78em;color:#bfe0da;font-weight:700}
+header{background:var(--header);color:var(--headerink);padding:18px 18px 16px;position:relative}
+.kicker{letter-spacing:.08em;font-size:.78em;color:var(--headersub);font-weight:700}
 h1{margin:4px 48px 2px 0;font-size:1.55em;line-height:1.15}
-.sub{color:#cfe6e1}.gear{position:absolute;top:14px;right:14px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.sub{color:var(--headersub)}.gear{position:absolute;top:14px;right:14px;background:none;border:0;color:var(--headerink);font-size:30px;cursor:pointer;line-height:1}
 .mesbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .messel{background:#fff;color:var(--teal);border-radius:999px;padding:8px 12px;font-weight:700;display:flex;gap:12px;align-items:center}
 .messel button{border:0;background:none;font-size:1em;color:var(--teal);cursor:pointer;font-weight:800}
@@ -20,12 +20,12 @@ h1{margin:4px 48px 2px 0;font-size:1.55em;line-height:1.15}
 main{padding:16px 16px 96px;max-width:560px;margin:auto}
 .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .label{color:var(--mut);font-weight:700;letter-spacing:.05em;font-size:.82em}
-.big{font-size:2.5em;font-weight:800;color:var(--teal);margin:4px 0}
+.big{font-size:clamp(30px,9vw,40px);font-weight:800;color:var(--teal);margin:4px 0}
 body.oscuro .big{color:#7fd6c9}
-.row{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.row b{white-space:nowrap}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:5px 0;align-items:baseline}.row b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 hr{border:0;border-top:1px solid var(--line)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.amt{font-size:1.45em;font-weight:800}.ent{color:var(--green)}.sal{color:var(--red)}
+.amt{font-size:clamp(18px,5.6vw,23px);white-space:nowrap;font-weight:800}.ent{color:var(--green)}.sal{color:var(--red)}
 .dot{display:inline-flex;width:34px;height:34px;border-radius:50%;color:#fff;align-items:center;justify-content:center;font-weight:800;margin-right:8px;vertical-align:middle}
 .om{background:var(--goldbg);border:1px solid #ecd28a}.om .label{color:var(--gold)}
 h2{font-size:1.25em;margin:18px 0 10px}
@@ -34,24 +34,25 @@ h2{font-size:1.25em;margin:18px 0 10px}
 .mov:last-child{border:0}.fecha{color:var(--mut);font-size:.85em}.conc{font-weight:600}
 .box{background:var(--card);border-radius:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
 .boxhead{padding:12px 16px;font-weight:800;letter-spacing:.06em;font-size:.9em}
-.boxhead.ent{background:#e2f2ec;color:var(--green)}
-.boxhead.sal{background:#fae9e3;color:var(--red)}
+.boxhead.ent{background:var(--entbg);color:var(--green)}
+.boxhead.sal{background:var(--salbg);color:var(--red)}
 body.oscuro .boxhead.ent{background:#173d33}body.oscuro .boxhead.sal{background:#472a20}
-.fila{display:grid;grid-template-columns:1fr 122px;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
 .fila .conc{line-height:1.25}.fila .fecha{margin-top:2px}
-.fila .monto{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fila .monto{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(14px,4.4vw,17px)}
+.fila.static{cursor:default}
 .boxtot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:2px solid var(--line);font-weight:800}
 .boxtot .monto{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{text-align:center;color:var(--mut);padding:22px 8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;color:var(--mut);font:inherit;font-weight:700;padding:8px 2px;border-radius:14px;cursor:pointer}
-nav button.on{background:#d9ece8;color:var(--teal)}nav .ic{display:block;font-size:1.25em}
+nav button.on{background:var(--navon);color:var(--teal)}nav .ic{display:block;font-size:1.25em}
 .meses{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mescard{background:var(--card);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent}
 .mescard.on{border-color:var(--teal)}
 table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}th,td{padding:9px 2px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left;padding-left:6px}th:last-child,td:last-child{padding-right:6px}
-th{letter-spacing:.04em;font-size:.86em}tr.actual td{background:#e2f2ec;font-weight:700}
+th{letter-spacing:.04em;font-size:.86em}tr.actual td{background:var(--actualbg);font-weight:700}
 body.oscuro tr.actual td{background:#173d33}
 tr.saldoant td{background:var(--bg);color:var(--mut);font-weight:700}
 tr.totalanio td{border-top:2px solid var(--line);border-bottom:0;font-weight:800;padding-top:16px;padding-bottom:6px}
@@ -79,109 +80,42 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 #lock .box{width:min(88vw,340px);text-align:center}
 #lock input{text-align:center;font-size:1.4em;letter-spacing:.4em}
 
-/* Resumen: 4 temas (tuerca) */
-.res-sheet{margin:0 -4px;padding:24px 20px 20px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.res-title{margin:0;text-align:center}
-.res-ant{display:flex;align-items:baseline;gap:8px;margin-top:20px}
-.res-dots{flex:1;transform:translateY(-4px)}
-.res-ant b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.res-antnota{margin:4px 0 12px}
-.res-sheet table.resumen{font-size:.94em}
-.res-sheet table.resumen th,.res-sheet table.resumen td{white-space:nowrap}
-.res-sheet .resnota{text-align:center}
-.res-papel{background:radial-gradient(ellipse at 50% 0%,#fdf9ef,#f7f1e3 72%);color:#2e2a23;font-family:Georgia,'Times New Roman',serif}
-.res-papel .res-title{font-size:1.2em;font-weight:400;letter-spacing:.22em;text-transform:uppercase}
-.res-papel .res-title small{display:block;font-family:system-ui,sans-serif;font-size:.58em;letter-spacing:.3em;color:#7a7263;margin-top:5px}
-.res-papel .res-ant{font-style:italic;font-size:1.02em}.res-papel .res-dots{border-bottom:1.5px dotted #b9ab8a}
-.res-papel .res-ant b{font-size:1.14em}.res-papel .res-antnota{font-style:italic;color:#7a7263;font-size:.82em}
-.res-papel table.resumen th{font-family:system-ui,sans-serif;font-size:.68em;letter-spacing:.16em;text-transform:uppercase;color:#7a7263;border-top:1.5px solid #2e2a23;border-bottom:1px solid #b9ab8a;padding:10px 4px 8px}
-.res-papel table.resumen td{border-bottom:1px solid #d8cdb4;padding:12px 4px}
-.res-papel td.ent{color:#2f6b4f}.res-papel td.sal{color:#a4442c}
-.res-papel tr.actual td{background:rgba(255,255,255,.4);border-top:1.5px solid #2e2a23;border-bottom:1.5px solid #2e2a23}
-.res-papel tr.totalanio td{border-top:0;border-bottom:3px double #2e2a23;padding:14px 4px 10px}
-.res-papel tr.totalanio td:first-child{letter-spacing:.12em;font-size:.85em}
-.res-papel .resnota{color:#7a7263;font-style:italic}
-.res-oscuro{background:radial-gradient(ellipse at 50% -10%,#2a2417,#14120e 68%);color:#ece5d3;font-family:Georgia,'Times New Roman',serif;border-radius:8px}
-.res-oscuro .res-title{font-size:1.05em;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:#c9a45c}
-.res-oscuro .res-title small{display:block;font-size:.62em;letter-spacing:.3em;color:#8f856c;margin-top:5px}
-.res-oscuro .res-ant{font-style:italic}.res-oscuro .res-dots{border-bottom:1px dotted #6b5c39}
-.res-oscuro .res-ant b{color:#e8c87e;font-size:1.18em}.res-oscuro .res-antnota{font-style:italic;color:#8f856c;font-size:.82em}
-.res-oscuro table.resumen th{font-family:system-ui,sans-serif;font-size:.68em;letter-spacing:.18em;text-transform:uppercase;color:#c9a45c;border-top:1px solid #c9a45c;border-bottom:1px solid #4a3f27;padding:10px 4px}
-.res-oscuro table.resumen td{border-bottom:1px solid #2e2a1f;padding:12px 4px}
-.res-oscuro td.ent{color:#8fc7a5}.res-oscuro td.sal{color:#e09a7e}.res-oscuro td:last-child{color:#f3ead2}
-.res-oscuro tr.actual td{background:rgba(201,164,92,.09);border-top:1px solid #c9a45c;border-bottom:1px solid #c9a45c}
-.res-oscuro tr.totalanio td{border-top:0;border-bottom:3px double #c9a45c;padding:15px 4px}
-.res-oscuro tr.totalanio td:first-child{letter-spacing:.12em;font-size:.85em;color:#c9a45c}
-.res-oscuro .resnota{color:#8f856c;font-style:italic}
-.res-azul{position:relative;background-color:#fdfdf8;background-image:linear-gradient(#dbe7f5 1px,transparent 1px);background-size:100% 34px;background-position:0 10px;color:#1d3557;font-family:'Segoe Print','Comic Sans MS',cursive;border-radius:3px;padding-left:42px}
-.res-azul:before{content:'';position:absolute;top:0;bottom:0;left:28px;width:1.5px;background:#f0a8a8}
-.res-azul .res-title{text-align:left;font-size:1.28em;text-decoration:underline;text-decoration-color:#f0a8a8;text-underline-offset:6px}
-.res-azul .res-title small{display:block;font-size:.62em;color:#5b7fa6;margin-top:4px;text-decoration:none}
-.res-azul .res-dots{border-bottom:2px dotted #9db8d6}.res-azul .res-ant b{font-size:1.16em}
-.res-azul .res-antnota{color:#5b7fa6;font-size:.82em}
-.res-azul table.resumen{font-size:.88em}
-.res-azul table.resumen th{font-family:system-ui,sans-serif;font-size:.66em;letter-spacing:.14em;text-transform:uppercase;color:#5b7fa6;border-bottom:2px solid #1d3557;padding:8px 3px}
-.res-azul table.resumen td{border-bottom:1px solid #c9d9ec;padding:12px 3px}
-.res-azul td.ent{color:#1e7a4f}.res-azul td.sal{color:#c0392b}
-.res-azul tr.actual td{background:rgba(255,235,150,.45)}
-.res-azul tr.totalanio td{border-top:2px solid #1d3557;border-bottom:4px double #1d3557;padding:13px 3px}
-.res-azul .resnota{color:#5b7fa6;text-align:left}
-.res-revista{background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;border-radius:0;border-top:3px solid #111}
-.res-revista .res-title{text-align:left;font-size:2em;font-weight:800;letter-spacing:-.03em;line-height:1.05}
-.res-revista .res-title small{display:block;font-size:.38em;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:#666;margin-top:8px}
-.res-revista .res-ant{margin-top:26px;font-size:.88em;text-transform:uppercase;letter-spacing:.14em}
-.res-revista .res-dots{border-bottom:1px solid #111}.res-revista .res-ant b{font-size:1.55em;letter-spacing:-.02em}
-.res-revista .res-antnota{color:#666;font-size:.82em;margin-bottom:16px}
-.res-revista table.resumen th{font-size:.66em;letter-spacing:.22em;text-transform:uppercase;color:#666;border-top:2px solid #111;border-bottom:1px solid #111;padding:10px 3px}
-.res-revista table.resumen td{border-bottom:1px solid #e3e3e3;padding:13px 3px}
-.res-revista td:first-child{font-weight:700}.res-revista td.ent{color:#111}.res-revista td.sal{color:#999}
-.res-revista tr.actual td{background:#111;color:#fff}.res-revista tr.actual td.sal{color:#bbb}
-.res-revista tr.totalanio td{border-top:2px solid #111;border-bottom:5px double #111;padding:15px 3px}
-.res-revista tr.totalanio td:first-child{letter-spacing:.1em;font-size:.82em}
-.res-revista .resnota{color:#666;text-align:left}
-
-/* Temas de toda la app (tuerca): Original + 4 estilos finos */
-body.tema-papel{--teal:#2e2a23;--teal2:#7a7263;--bg:#f3ecdc;--card:#fdf9ef;--ink:#2e2a23;--mut:#7a7263;--green:#2f6b4f;--red:#a4442c;--line:#d8cdb4;font-family:Georgia,'Times New Roman',serif}
-body.tema-papel header{background:radial-gradient(ellipse at 50% 0%,#fdf9ef,#f7f1e3 72%);color:#2e2a23;border-bottom:3px double #2e2a23;text-align:center}
-body.tema-papel .kicker{color:#7a7263;letter-spacing:.3em}body.tema-papel .sub{color:#7a7263;font-style:italic}
-body.tema-papel .gear{color:#2e2a23}body.tema-papel .messel{background:transparent;border:1px solid #b9ab8a;color:#2e2a23;border-radius:4px}
-body.tema-papel .messel button{color:#2e2a23}body.tema-papel .aniochip{background:transparent;border:1px solid #b9ab8a;color:#7a7263;border-radius:4px}
-body.tema-papel .card,body.tema-papel .box,body.tema-papel .mescard{background:#fdf9ef;border:1px solid #d8cdb4;border-radius:6px;box-shadow:none}
-body.tema-papel .big{color:#2e2a23}body.tema-papel .boxhead{background:transparent!important;border-bottom:1px solid #b9ab8a;letter-spacing:.16em}
-body.tema-papel nav{background:#f7f1e3;border-top:3px double #2e2a23}body.tema-papel nav button.on{background:rgba(185,171,138,.25);color:#2e2a23;border-radius:4px}
-body.tema-papel .add,body.tema-papel .primary{background:#2e2a23;border-radius:4px}body.tema-papel .mescard.on{border-color:#2e2a23}
-body.tema-papel dialog{border-radius:6px}body.tema-papel input,body.tema-papel select,body.tema-papel textarea{border-radius:4px}
-body.tema-oscuro{--teal:#c9a45c;--teal2:#8f856c;--bg:#14120e;--card:#1d1a13;--ink:#ece5d3;--mut:#8f856c;--green:#8fc7a5;--red:#e09a7e;--line:#2e2a1f;font-family:Georgia,'Times New Roman',serif}
-body.tema-oscuro header{background:radial-gradient(ellipse at 50% -10%,#2a2417,#14120e 68%);color:#ece5d3;border-bottom:1px solid #c9a45c;text-align:center}
-body.tema-oscuro .kicker{color:#c9a45c;letter-spacing:.3em}body.tema-oscuro .sub{color:#8f856c;font-style:italic}
-body.tema-oscuro .gear{color:#c9a45c}body.tema-oscuro .messel{background:transparent;border:1px solid #6b5c39;color:#e8c87e;border-radius:4px}
-body.tema-oscuro .messel button{color:#e8c87e}body.tema-oscuro .aniochip{background:transparent;border:1px solid #6b5c39;color:#c9a45c;border-radius:4px}
-body.tema-oscuro .card,body.tema-oscuro .box,body.tema-oscuro .mescard{background:#1d1a13;border:1px solid #2e2a1f;border-radius:6px;box-shadow:none}
-body.tema-oscuro .big{color:#e8c87e}body.tema-oscuro .boxhead{background:transparent!important;border-bottom:1px solid #4a3f27;letter-spacing:.16em}
-body.tema-oscuro nav{background:#14120e;border-top:1px solid #c9a45c}body.tema-oscuro nav button.on{background:rgba(201,164,92,.14);color:#e8c87e;border-radius:4px}
-body.tema-oscuro .add,body.tema-oscuro .primary{background:#c9a45c;color:#14120e;border-radius:4px}body.tema-oscuro .mescard.on{border-color:#c9a45c}
-body.tema-oscuro dialog{border-radius:6px}body.tema-oscuro input,body.tema-oscuro select,body.tema-oscuro textarea{border-radius:4px}
-body.tema-azul{--teal:#1d3557;--teal2:#5b7fa6;--bg:#eef3fa;--card:#fdfdf8;--ink:#1d3557;--mut:#5b7fa6;--green:#1e7a4f;--red:#c0392b;--line:#c9d9ec;font-family:'Segoe Print','Comic Sans MS',cursive}
-body.tema-azul header{background-color:#fdfdf8;background-image:linear-gradient(#dbe7f5 1px,transparent 1px);background-size:100% 34px;color:#1d3557;border-bottom:2px solid #1d3557}
-body.tema-azul .kicker{color:#5b7fa6}body.tema-azul .sub{color:#5b7fa6}body.tema-azul .gear{color:#1d3557}
-body.tema-azul .messel{background:transparent;border:1.5px solid #9db8d6;color:#1d3557;border-radius:4px}body.tema-azul .messel button{color:#1d3557}
-body.tema-azul .aniochip{background:transparent;border:1.5px solid #9db8d6;color:#5b7fa6;border-radius:4px}
-body.tema-azul .card,body.tema-azul .box,body.tema-azul .mescard{background-color:#fdfdf8;background-image:linear-gradient(#e3edf8 1px,transparent 1px);background-size:100% 34px;border:1px solid #c9d9ec;border-radius:3px;box-shadow:none}
-body.tema-azul .big{color:#1d3557}body.tema-azul .boxhead{background:transparent!important;border-bottom:2px solid #1d3557}
-body.tema-azul nav{background:#fdfdf8;border-top:2px solid #1d3557}body.tema-azul nav button.on{background:rgba(255,235,150,.5);color:#1d3557;border-radius:4px}
-body.tema-azul .add,body.tema-azul .primary{background:#1d3557;border-radius:4px}body.tema-azul .mescard.on{border-color:#1d3557}
-body.tema-azul dialog{border-radius:3px}body.tema-azul input,body.tema-azul select,body.tema-azul textarea{border-radius:4px}
-body.tema-revista{--teal:#111;--teal2:#666;--bg:#f4f4f4;--card:#fff;--ink:#111;--mut:#666;--green:#111;--red:#999;--line:#e3e3e3;font-family:Helvetica,Arial,sans-serif}
-body.tema-revista header{background:#fff;color:#111;border-top:3px solid #111;border-bottom:2px solid #111}
-body.tema-revista .kicker{color:#666;letter-spacing:.28em}body.tema-revista h1{letter-spacing:-.03em}body.tema-revista .sub{color:#666;text-transform:uppercase;letter-spacing:.14em;font-size:.8em}
-body.tema-revista .gear{color:#111}body.tema-revista .messel{background:#fff;border:1.5px solid #111;color:#111;border-radius:0}body.tema-revista .messel button{color:#111}
-body.tema-revista .aniochip{background:#111;color:#fff;border-radius:0}
-body.tema-revista .card,body.tema-revista .box,body.tema-revista .mescard{background:#fff;border:1px solid #e3e3e3;border-top:2px solid #111;border-radius:0;box-shadow:none}
-body.tema-revista .big{color:#111;letter-spacing:-.03em}body.tema-revista .boxhead{background:transparent!important;border-bottom:1px solid #111;letter-spacing:.2em}
-body.tema-revista nav{background:#fff;border-top:2px solid #111}body.tema-revista nav button.on{background:#111;color:#fff;border-radius:0}
-body.tema-revista .add,body.tema-revista .primary{background:#111;border-radius:0}body.tema-revista .mescard.on{border-color:#111}
-body.tema-revista dialog{border-radius:0}body.tema-revista input,body.tema-revista select,body.tema-revista textarea{border-radius:0}
 .ok{color:var(--green);font-weight:800}.nota{white-space:pre-wrap;color:var(--mut)}
+
+/* v12: mismo estilo, temas solo de color */
+body.tema-azul{--teal:#144a7a;--teal2:#1d639e;--header:#144a7a;--headersub:#cfe2f2;--bg:#e8eff6;--soft:#e3edf7;--navon:#d7e6f4;--actualbg:#dbeaf7;--entbg:#e0eefb;--salbg:#fae9e3;--line:#d7e2ee}
+body.tema-dorado{--teal:#c9a45c;--teal2:#8f713a;--header:#211b10;--headerink:#f0d99a;--headersub:#cbbd97;--bg:#171410;--card:#221d15;--ink:#f2ead8;--mut:#b8ab8d;--green:#8fc7a5;--red:#e09a7e;--line:#3a3222;--soft:#2b2417;--navon:#3a2f1a;--actualbg:#332a18;--entbg:#243528;--salbg:#3d2a20;--goldbg:#332a18;--gold:#e8c87e}
+body.tema-dorado .big{color:#e8c87e}body.tema-dorado .messel{background:#f0d99a;color:#211b10}body.tema-dorado .messel button{color:#211b10}
+body.tema-dorado .add,body.tema-dorado .primary{background:#c9a45c;color:#211b10}body.tema-dorado nav button.on{color:#e8c87e}
+body.tema-gris{--teal:#262626;--teal2:#4a4a4a;--header:#262626;--headersub:#d6d6d6;--bg:#ececec;--ink:#1c1c1c;--mut:#6e6e6e;--green:#1e7a4f;--red:#b23a2a;--line:#dddddd;--soft:#e7e7e7;--navon:#dedede;--actualbg:#e2e2e2;--entbg:#e4efe8;--salbg:#f6e7e3}
+.res-card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+.res-head{background:var(--header);color:var(--headerink);font-size:clamp(20px,6vw,26px);font-weight:800;padding:16px 18px}
+.res-body{padding:12px 12px 14px}
+.res-ant2{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:14px;margin-bottom:10px}
+.res-ant2 .sa-label{font-weight:800;font-size:clamp(16px,5vw,20px)}
+.res-ant2 .sa-sub{color:var(--mut);font-size:.85em;margin-top:2px}
+.res-ant2 .sa-monto{font-weight:800;font-size:clamp(20px,6.4vw,28px);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
+body.tema-dorado .res-ant2 .sa-monto{color:#e8c87e}
+table.resumen2{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:clamp(11.5px,3.55vw,15.5px);letter-spacing:-.01em}
+table.resumen2 th,table.resumen2 td{padding:13px 2px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden}
+table.resumen2 th:first-child,table.resumen2 td:first-child{text-align:left;padding-left:8px;width:27%}
+table.resumen2 th:nth-child(2),table.resumen2 td:nth-child(2){width:24%}
+table.resumen2 th:nth-child(3),table.resumen2 td:nth-child(3){width:24%}
+table.resumen2 th:last-child,table.resumen2 td:last-child{padding-right:8px;width:25%}
+table.resumen2 thead th{background:var(--soft);border-bottom:0;font-size:1.02em}
+table.resumen2 thead th:first-child{border-radius:10px 0 0 10px}
+table.resumen2 thead th:last-child{border-radius:0 10px 10px 0}
+table.resumen2 tr.actual td{background:var(--actualbg);font-weight:800;border-bottom:0}
+table.resumen2 tr.actual td:first-child{border-radius:10px 0 0 10px}
+table.resumen2 tr.actual td:last-child{border-radius:0 10px 10px 0}
+.res-total{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));align-items:center;gap:4px;background:var(--soft);border-radius:14px;padding:14px 10px;margin-top:12px;text-align:center}
+.res-total .rt-ico{width:40px;height:40px;border-radius:50%;background:var(--header);color:var(--headerink);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:auto}
+.res-total .rt-name{font-weight:800;line-height:1.15;font-size:clamp(13px,4vw,16px)}
+.res-total .rt-lab{font-size:clamp(11px,3.4vw,14px);font-weight:700}
+.res-total .rt-val{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(11.5px,3.6vw,16px);letter-spacing:-.02em}
+.res-total .rt-col{border-left:1px solid var(--line);padding-left:4px;min-width:0}
+.cuadre .fila{padding:11px 16px}
+.cuadre .boxtot{font-size:1.02em}
 </style></head><body>
 <div id="lock"><div class="box"><h1 style="margin:0">Cuaderno de Cuentas</h1><p>Escribe tu PIN</p>
 <input id="pinIn" type="password" inputmode="numeric" maxlength="8"><p id="pinErr"></p>
@@ -199,17 +133,17 @@ const SEMILLA={"movimientos":[],"notas":{}};
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const CAT0={entrada:[['om','Donaciones para la Obra Mundial (Caja)'],['cong','Donaciones para la Congregación (Caja)'],['otros-in','Otros ingresos']],
 salida:[['res-om','Resolución (Obra Mundial)'],['om-caja','Obra Mundial (De La Caja)'],['comida','Gastos de la Congregación (Comida de los Precursores)'],['mant','Gastos de mantenimiento (Salón del Reino)'],['sc','Gastos de la Congregación (visita del SC)'],['invit','Gastos de la Congregación (impresión de invitaciones)'],['otros-out','Otros gastos de la Congregación']]};
-const TEMAS_APP={original:'Original',papel:'Papel oficial',oscuro:'Oscuro dorado',azul:'Azul tinta',revista:'Blanco y negro · revista'};
-const TEMAS_RESUMEN={papel:'Papel oficial',oscuro:'Oscuro dorado',azul:'Azul tinta',revista:'Blanco y negro · revista'};
+const TEMAS_APP={verde:'Verde (original)',azul:'Azul',dorado:'Dorado oscuro',gris:'Gris / negro'};
+const TEMAS_RESUMEN=TEMAS_APP;
+const MAPA_TEMA={original:'verde',papel:'verde',oscuro:'dorado',revista:'gris',verde:'verde',azul:'azul',dorado:'dorado',gris:'gris'};
 const KEY='cuaderno-cuentas-v1';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.movimientos){S={anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',
 movimientos:SEMILLA.movimientos.map(m=>({...m,anio:2026})),
 notas:Object.fromEntries(Object.entries(SEMILLA.notas).map(([k,v])=>['2026-'+k,v])),
-catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'papel',temaApp:'papel'};guardar()}
-if(!TEMAS_RESUMEN[S.temaResumen])S.temaResumen='papel';
-if(!TEMAS_APP[S.temaApp])S.temaApp=S.temaResumen||'original';
+catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'verde',temaApp:'verde'};guardar()}
+S.temaApp=MAPA_TEMA[S.temaApp]||MAPA_TEMA[S.temaResumen]||'verde';S.temaResumen=S.temaApp;
 normalizaMovs();guardar();
 let vista='inicio';
 const $=id=>document.getElementById(id);
@@ -233,9 +167,9 @@ function ir(v){vista=v;render();scrollTo(0,0)}
 function cambiaMes(d){S.mes+=d;if(S.mes<1){S.mes=12;S.anio--}if(S.mes>12){S.mes=1;S.anio++}guardar();render()}
 function irMes(m){S.mes=m;guardar();ir('inicio')}
 function render(){
- document.body.classList.toggle('oscuro',S.temaApp==='original'&&S.tema==='oscuro');
- ['papel','oscuro','azul','revista'].forEach(t=>document.body.classList.toggle('tema-'+t,S.temaApp===t));
- if(S.temaApp!=='original')S.temaResumen=S.temaApp;
+ document.body.classList.toggle('oscuro',S.temaApp==='verde'&&S.tema==='oscuro');
+ ['azul','dorado','gris'].forEach(t=>document.body.classList.toggle('tema-'+t,S.temaApp===t));
+ S.temaResumen=S.temaApp;
  document.body.classList.toggle('grande',S.letra==='grande');
  $('hCong').textContent=S.congregacion;$('hMes').textContent=MESES[S.mes-1]+' '+S.anio;$('hAnio').textContent=S.anio;
  const nav=[['inicio','⌂','Inicio'],['meses','▦','Meses'],['cuadre','✓','Cuadre'],['resumen','☰','Resumen']];
@@ -261,9 +195,6 @@ function listaMovs(ms0){if(!ms0.length)return`<div class="card empty">Aún no ha
  return caja('entrada','ENTRADAS','↓','Total entradas')+caja('salida','SALIDAS','↑','Total salidas')}
 function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
  const omDep=ms.filter(m=>tipoMov(m)==='salida'&&catMov(m)==='om-caja').reduce((a,m)=>a+ +m.monto,0);
- const cong=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='cong').reduce((a,m)=>a+ +m.monto,0);
- const otros=ms.filter(m=>tipoMov(m)==='entrada'&&m.categoria==='otros-in').reduce((a,m)=>a+ +m.monto,0);
- const gastos=t.sal-omDep-(ms.filter(m=>tipoMov(m)==='salida'&&m.categoria==='res-om').reduce((a,m)=>a+ +m.monto,0));
  $('main').innerHTML=`
  <div class="card"><div class="label">SALDO FINAL EN CAJA</div><div class="big">${money(t.final)}</div><hr>
  <div class="row"><span>Saldo anterior</span><b>${money(t.ant)}</b></div>
@@ -274,25 +205,24 @@ function vInicio(){const t=totales(S.anio,S.mes),ms=movsMes(S.anio,S.mes);
  <div class="amt sal">${money(t.sal)}</div></div></div>
  <div class="row" style="align-items:center"><h2 style="margin:0">Movimientos del mes</h2>
  <button class="add" onclick="editar()">+ Agregar</button></div><div style="height:10px"></div>
- ${listaMovs(ms)}
- <div class="card"><div class="row"><span>Donaciones para la Congregación</span><b>${money(cong)}</b></div>
- <div class="row"><span>Otros ingresos</span><b>${money(otros)}</b></div>
- <div class="row"><span>Gastos de la Congregación</span><b>${money(gastos)}</b></div></div>`}
+ ${listaMovs(ms)}`}
 function vMeses(){$('main').innerHTML=`<h2>Meses de ${S.anio}</h2><div class="meses">`+
  MESES.map((n,i)=>{const t=totales(S.anio,i+1);return`<div class="mescard ${S.mes===i+1?'on':''}" onclick="irMes(${i+1})">
  <b>${String(i+1).padStart(2,'0')}. ${n}</b><div class="fecha">Entradas ${money(t.ent)}</div>
  <div class="fecha">Salidas ${money(t.sal)}</div><div><b>Saldo ${money(t.final)}</b></div></div>`}).join('')+`</div>`}
-function bloqueCat(tipo,titulo){const ms=movsMes(S.anio,S.mes),cls=tipo==='salida'?'sal':'ent';
- return`<div class="card"><div class="label ${cls}">${titulo}</div>`+cats(tipo).map(c=>{
+function bloqueCat(tipo,titulo){const ms=movsMes(S.anio,S.mes),cls=tipo==='salida'?'sal':'ent',icono=tipo==='entrada'?'↓':'↑';
+ const tot=ms.filter(m=>tipoMov(m)===tipo).reduce((a,m)=>a+ +m.monto,0);
+ return`<div class="box cuadre"><div class="boxhead ${cls}">${icono} ${titulo}</div>`+cats(tipo).map(c=>{
  const v=ms.filter(m=>tipoMov(m)===tipo&&catMov(m)===c[0]).reduce((a,m)=>a+ +m.monto,0);
- return`<div class="row"><span>${esc(c[1])}</span><b class="${cls}">${money(v)}</b></div>`}).join('')+`</div>`}
+ return`<div class="fila static"><div class="conc">${esc(c[1])}</div><div class="monto ${cls}">${money(v)}</div></div>`}).join('')+
+ `<div class="boxtot"><span>Total ${tipo==='entrada'?'entradas':'salidas'}</span><span class="monto ${cls}">${money(tot)}</span></div></div>`}
 function vCuadre(){const t=totales(S.anio,S.mes),nota=S.notas[S.anio+'-'+S.mes]||'';
- $('main').innerHTML=`<h2>Resumen y conciliación · ${MESES[S.mes-1]}</h2>
+ $('main').innerHTML=`<h2>Cuadre · ${MESES[S.mes-1]} ${S.anio}</h2>
  ${bloqueCat('entrada','ENTRADAS')}${bloqueCat('salida','SALIDAS')}
- <div class="card"><div class="row"><span>Total entradas</span><b class="ent">${money(t.ent)}</b></div>
- <div class="row"><span>Total salidas</span><b class="sal">${money(t.sal)}</b></div><hr>
- <div class="row"><span>Saldo anterior</span><b>${money(t.ant)}</b></div>
- <div class="row"><span>Saldo del mes</span><b>${money(t.mes)}</b></div>
+ <div class="card"><div class="row"><span>Saldo anterior</span><b>${money(t.ant)}</b></div>
+ <div class="row"><span>Entradas del mes</span><b class="ent">${money(t.ent)}</b></div>
+ <div class="row"><span>Salidas del mes</span><b class="sal">${money(t.sal)}</b></div>
+ <div class="row"><span>Saldo del mes</span><b>${money(t.mes)}</b></div><hr>
  <div class="row"><span><b>SALDO FINAL EN CAJA</b></span><b>${money(t.final)}</b></div>
  <p class="ok">✓ Cuadra: saldo anterior + entradas − salidas = saldo final.</p></div>
  <div class="card"><div class="label">NOTAS DEL MES</div>
@@ -303,20 +233,20 @@ function vResumen(){const datos=MESES.map((n,i)=>{const ms=movsMes(S.anio,i+1).f
   const ent=ms.filter(m=>tipoMov(m)==='entrada').reduce((a,m)=>a+ +m.monto,0);
   const sal=ms.filter(m=>tipoMov(m)==='salida').reduce((a,m)=>a+ +m.monto,0);
   return{n,mes:i+1,ent,sal,final:totales(S.anio,i+1).final,tiene:ms.length>0}}).filter(d=>d.tiene);
- const tema=TEMAS_RESUMEN[S.temaResumen]?S.temaResumen:'papel';
- const titulo=`<h2 class="res-title">Resumen<small>del año ${S.anio}</small></h2>`;
- if(!datos.length){$('main').innerHTML=`<div class="res-sheet res-${tema}">${titulo}<p class="resnota">Aún no hay movimientos en ${S.anio}</p></div>`;return}
+ if(!datos.length){$('main').innerHTML=`<div class="res-card"><div class="res-head">Resumen del año ${S.anio}</div><div class="res-body"><p class="resnota">Aún no hay movimientos en ${S.anio}</p></div></div>`;return}
  const saldoAnt=totales(S.anio,datos[0].mes).ant;
  const te=datos.reduce((a,d)=>a+d.ent,0),ts=datos.reduce((a,d)=>a+d.sal,0);
  const fin=totales(S.anio,12).final;
  const filas=datos.map(d=>`<tr class="${d.mes===S.mes?'actual':''}" onclick="irMes(${d.mes})"><td>${d.n}</td><td class="ent">${money(d.ent)}</td><td class="sal">${money(d.sal)}</td><td><b>${money(d.final)}</b></td></tr>`).join('');
- $('main').innerHTML=`<div class="res-sheet res-${tema}">${titulo}
- <div class="res-ant"><span>Saldo anterior</span><span class="res-dots"></span><b>${money(saldoAnt)}</b></div>
- <p class="res-antnota">Dinero que ya había en caja.</p>
- <table class="resumen"><tr><th>Mes</th><th class="ent">Entradas</th><th class="sal">Salidas</th><th>Saldo</th></tr>
- ${filas}
- <tr class="totalanio"><td>TOTAL AÑO</td><td class="ent">${money(te)}</td><td class="sal">${money(ts)}</td><td>${money(fin)}</td></tr></table>
- <p class="resnota">Solo los meses con movimientos. El saldo anterior no cuenta como entrada del año.</p></div>`}
+ $('main').innerHTML=`<div class="res-card"><div class="res-head">Resumen del año ${S.anio}</div><div class="res-body">
+ <div class="res-ant2"><div><div class="sa-label">Saldo anterior</div><div class="sa-sub">Dinero que ya había en caja</div></div><div class="sa-monto">${money(saldoAnt)}</div></div>
+ <table class="resumen2"><thead><tr><th>Mes</th><th class="ent">Entradas</th><th class="sal">Salidas</th><th>Saldo</th></tr></thead><tbody>
+ ${filas}</tbody></table>
+ <div class="res-total"><div><div class="rt-ico">↗</div><div class="rt-name">TOTAL<br>AÑO</div></div>
+ <div class="rt-col"><div class="rt-lab ent">Entradas</div><div class="rt-val ent">${money(te)}</div></div>
+ <div class="rt-col"><div class="rt-lab sal">Salidas</div><div class="rt-val sal">${money(ts)}</div></div>
+ <div class="rt-col"><div class="rt-lab">Saldo</div><div class="rt-val">${money(fin)}</div></div></div>
+ <p class="resnota" style="text-align:center">Solo los meses con movimientos. El saldo anterior no cuenta como entrada del año.</p></div></div>`}
 function cfgRow(t,s,fn){return`<div class="cfgrow" onclick="${fn}"><div><b>${t}</b><small>${s}</small></div><span>›</span></div>`}
 function vConfig(){window._pinActual=S.pin;window._temaResumenActual=S.temaResumen;window._temaAppActual=S.temaApp;$('main').innerHTML=`<h2>‹ Configuración</h2>
  <div class="label">GENERAL</div><div class="card">
@@ -334,7 +264,7 @@ function vConfig(){window._pinActual=S.pin;window._temaResumenActual=S.temaResum
  <div class="label">SEGURIDAD Y APARIENCIA</div><div class="card">
  ${cfgRow('Bloqueo con PIN',S.pin?'Activado · tocar para cambiar o quitar':'Desactivado · tocar para poner PIN','cfgPin()')}
  ${cfgRow('Apariencia',(S.tema==='oscuro'?'Tema oscuro':'Tema verde azulado')+' · letra '+S.letra,'cfgApariencia()')}
- ${cfgRow('Tema de la app',TEMAS_APP[S.temaApp]||TEMAS_APP.original,'cfgTemaApp()')}</div>
+ ${cfgRow('Tema de la app',TEMAS_APP[S.temaApp]||TEMAS_APP.verde,'cfgTemaApp()')}</div>
  <p class="fecha" style="text-align:center">Solo tú ves estas cuentas en tu teléfono.</p>`}
 function dlg(html){const d=$('dlg');d.innerHTML=html;d.showModal()}
 function cerrar(){$('dlg').close()}
@@ -388,11 +318,10 @@ function restaurarRespaldo(t){try{
   t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
   const d=JSON.parse(t);if(!d||!Array.isArray(d.movimientos))throw 0;
   if(confirm('¿Restaurar este respaldo? Reemplaza los datos actuales.')){
-   S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'papel',temaApp:'original'},d);
+   S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'verde',temaApp:'verde'},d);
    if(!S.catExtra)S.catExtra={entrada:[],salida:[]};
    if(!d.pin&&window._pinActual)S.pin=window._pinActual;
-   if(!TEMAS_RESUMEN[d.temaResumen]&&TEMAS_RESUMEN[window._temaResumenActual])S.temaResumen=window._temaResumenActual;
-   if(!TEMAS_APP[d.temaApp])S.temaApp=TEMAS_APP[window._temaAppActual]?window._temaAppActual:(TEMAS_RESUMEN[d.temaResumen]?d.temaResumen:'original');
+   S.temaApp=MAPA_TEMA[d.temaApp]||MAPA_TEMA[d.temaResumen]||MAPA_TEMA[window._temaAppActual]||'verde';S.temaResumen=S.temaApp;
    S.movimientos=S.movimientos.map(m=>Object.assign({anio:S.anio,concepto:''},m));normalizaMovs();
    guardar();vista='inicio';render();alert('Respaldo restaurado. Saldo final: '+money(totales(S.anio,S.mes).final))}
  }catch(_){alert('Ese texto no es un respaldo válido. Pega el respaldo completo.')}}
@@ -419,9 +348,9 @@ function cfgTemaApp(){dlg(`<h2 style="margin-top:0">Tema de la app</h2>
  <label class="f">Elige un estilo para toda la app</label><select id="fTemaApp">
  ${Object.entries(TEMAS_APP).map(([v,n])=>`<option value="${v}" ${S.temaApp===v?'selected':''}>${n}</option>`).join('')}
  </select>
- <p class="fecha">Original es el estilo de siempre. Tu elección queda guardada en este teléfono.</p>
+ <p class="fecha">El mismo estilo, solo cambian los colores. Tu elección queda guardada en este teléfono.</p>
  <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
- <button class="primary" onclick="S.temaApp=document.getElementById('fTemaApp').value;if(S.temaApp!=='original')S.temaResumen=S.temaApp;guardar();cerrar();render()">Guardar</button></div>`)}
+ <button class="primary" onclick="S.temaApp=document.getElementById('fTemaApp').value;S.temaResumen=S.temaApp;guardar();cerrar();render()">Guardar</button></div>`)}
 function cfgApariencia(){dlg(`<h2 style="margin-top:0">Apariencia</h2>
  <label class="f">Tema</label><select id="fTema">
  <option value="verde" ${S.tema==='verde'?'selected':''}>Verde azulado</option>
