@@ -78,6 +78,67 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 #lock{position:fixed;inset:0;background:var(--teal);color:#fff;display:none;align-items:center;justify-content:center;z-index:9}
 #lock .box{width:min(88vw,340px);text-align:center}
 #lock input{text-align:center;font-size:1.4em;letter-spacing:.4em}
+
+/* Resumen: 4 temas (tuerca) */
+.res-sheet{margin:0 -4px;padding:24px 20px 20px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.res-title{margin:0;text-align:center}
+.res-ant{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.res-dots{flex:1;transform:translateY(-4px)}
+.res-ant b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.res-antnota{margin:4px 0 12px}
+.res-sheet table.resumen{font-size:.94em}
+.res-sheet table.resumen th,.res-sheet table.resumen td{white-space:nowrap}
+.res-sheet .resnota{text-align:center}
+.res-papel{background:radial-gradient(ellipse at 50% 0%,#fdf9ef,#f7f1e3 72%);color:#2e2a23;font-family:Georgia,'Times New Roman',serif}
+.res-papel .res-title{font-size:1.2em;font-weight:400;letter-spacing:.22em;text-transform:uppercase}
+.res-papel .res-title small{display:block;font-family:system-ui,sans-serif;font-size:.58em;letter-spacing:.3em;color:#7a7263;margin-top:5px}
+.res-papel .res-ant{font-style:italic;font-size:1.02em}.res-papel .res-dots{border-bottom:1.5px dotted #b9ab8a}
+.res-papel .res-ant b{font-size:1.14em}.res-papel .res-antnota{font-style:italic;color:#7a7263;font-size:.82em}
+.res-papel table.resumen th{font-family:system-ui,sans-serif;font-size:.68em;letter-spacing:.16em;text-transform:uppercase;color:#7a7263;border-top:1.5px solid #2e2a23;border-bottom:1px solid #b9ab8a;padding:10px 4px 8px}
+.res-papel table.resumen td{border-bottom:1px solid #d8cdb4;padding:12px 4px}
+.res-papel td.ent{color:#2f6b4f}.res-papel td.sal{color:#a4442c}
+.res-papel tr.actual td{background:rgba(255,255,255,.4);border-top:1.5px solid #2e2a23;border-bottom:1.5px solid #2e2a23}
+.res-papel tr.totalanio td{border-top:0;border-bottom:3px double #2e2a23;padding:14px 4px 10px}
+.res-papel tr.totalanio td:first-child{letter-spacing:.12em;font-size:.85em}
+.res-papel .resnota{color:#7a7263;font-style:italic}
+.res-oscuro{background:radial-gradient(ellipse at 50% -10%,#2a2417,#14120e 68%);color:#ece5d3;font-family:Georgia,'Times New Roman',serif;border-radius:8px}
+.res-oscuro .res-title{font-size:1.05em;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:#c9a45c}
+.res-oscuro .res-title small{display:block;font-size:.62em;letter-spacing:.3em;color:#8f856c;margin-top:5px}
+.res-oscuro .res-ant{font-style:italic}.res-oscuro .res-dots{border-bottom:1px dotted #6b5c39}
+.res-oscuro .res-ant b{color:#e8c87e;font-size:1.18em}.res-oscuro .res-antnota{font-style:italic;color:#8f856c;font-size:.82em}
+.res-oscuro table.resumen th{font-family:system-ui,sans-serif;font-size:.68em;letter-spacing:.18em;text-transform:uppercase;color:#c9a45c;border-top:1px solid #c9a45c;border-bottom:1px solid #4a3f27;padding:10px 4px}
+.res-oscuro table.resumen td{border-bottom:1px solid #2e2a1f;padding:12px 4px}
+.res-oscuro td.ent{color:#8fc7a5}.res-oscuro td.sal{color:#e09a7e}.res-oscuro td:last-child{color:#f3ead2}
+.res-oscuro tr.actual td{background:rgba(201,164,92,.09);border-top:1px solid #c9a45c;border-bottom:1px solid #c9a45c}
+.res-oscuro tr.totalanio td{border-top:0;border-bottom:3px double #c9a45c;padding:15px 4px}
+.res-oscuro tr.totalanio td:first-child{letter-spacing:.12em;font-size:.85em;color:#c9a45c}
+.res-oscuro .resnota{color:#8f856c;font-style:italic}
+.res-azul{position:relative;background-color:#fdfdf8;background-image:linear-gradient(#dbe7f5 1px,transparent 1px);background-size:100% 34px;background-position:0 10px;color:#1d3557;font-family:'Segoe Print','Comic Sans MS',cursive;border-radius:3px;padding-left:42px}
+.res-azul:before{content:'';position:absolute;top:0;bottom:0;left:28px;width:1.5px;background:#f0a8a8}
+.res-azul .res-title{text-align:left;font-size:1.28em;text-decoration:underline;text-decoration-color:#f0a8a8;text-underline-offset:6px}
+.res-azul .res-title small{display:block;font-size:.62em;color:#5b7fa6;margin-top:4px;text-decoration:none}
+.res-azul .res-dots{border-bottom:2px dotted #9db8d6}.res-azul .res-ant b{font-size:1.16em}
+.res-azul .res-antnota{color:#5b7fa6;font-size:.82em}
+.res-azul table.resumen{font-size:.88em}
+.res-azul table.resumen th{font-family:system-ui,sans-serif;font-size:.66em;letter-spacing:.14em;text-transform:uppercase;color:#5b7fa6;border-bottom:2px solid #1d3557;padding:8px 3px}
+.res-azul table.resumen td{border-bottom:1px solid #c9d9ec;padding:12px 3px}
+.res-azul td.ent{color:#1e7a4f}.res-azul td.sal{color:#c0392b}
+.res-azul tr.actual td{background:rgba(255,235,150,.45)}
+.res-azul tr.totalanio td{border-top:2px solid #1d3557;border-bottom:4px double #1d3557;padding:13px 3px}
+.res-azul .resnota{color:#5b7fa6;text-align:left}
+.res-revista{background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;border-radius:0;border-top:3px solid #111}
+.res-revista .res-title{text-align:left;font-size:2em;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.res-revista .res-title small{display:block;font-size:.38em;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:#666;margin-top:8px}
+.res-revista .res-ant{margin-top:26px;font-size:.88em;text-transform:uppercase;letter-spacing:.14em}
+.res-revista .res-dots{border-bottom:1px solid #111}.res-revista .res-ant b{font-size:1.55em;letter-spacing:-.02em}
+.res-revista .res-antnota{color:#666;font-size:.82em;margin-bottom:16px}
+.res-revista table.resumen th{font-size:.66em;letter-spacing:.22em;text-transform:uppercase;color:#666;border-top:2px solid #111;border-bottom:1px solid #111;padding:10px 3px}
+.res-revista table.resumen td{border-bottom:1px solid #e3e3e3;padding:13px 3px}
+.res-revista td:first-child{font-weight:700}.res-revista td.ent{color:#111}.res-revista td.sal{color:#999}
+.res-revista tr.actual td{background:#111;color:#fff}.res-revista tr.actual td.sal{color:#bbb}
+.res-revista tr.totalanio td{border-top:2px solid #111;border-bottom:5px double #111;padding:15px 3px}
+.res-revista tr.totalanio td:first-child{letter-spacing:.1em;font-size:.82em}
+.res-revista .resnota{color:#666;text-align:left}
 .ok{color:var(--green);font-weight:800}.nota{white-space:pre-wrap;color:var(--mut)}
 </style></head><body>
 <div id="lock"><div class="box"><h1 style="margin:0">Cuaderno de Cuentas</h1><p>Escribe tu PIN</p>
@@ -96,13 +157,15 @@ const SEMILLA={"movimientos":[],"notas":{}};
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const CAT0={entrada:[['om','Donaciones para la Obra Mundial (Caja)'],['cong','Donaciones para la Congregación (Caja)'],['otros-in','Otros ingresos']],
 salida:[['res-om','Resolución (Obra Mundial)'],['om-caja','Obra Mundial (De La Caja)'],['comida','Gastos de la Congregación (Comida de los Precursores)'],['mant','Gastos de mantenimiento (Salón del Reino)'],['sc','Gastos de la Congregación (visita del SC)'],['invit','Gastos de la Congregación (impresión de invitaciones)'],['otros-out','Otros gastos de la Congregación']]};
+const TEMAS_RESUMEN={papel:'Papel oficial',oscuro:'Oscuro dorado',azul:'Azul tinta',revista:'Blanco y negro · revista'};
 const KEY='cuaderno-cuentas-v1';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.movimientos){S={anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',
 movimientos:SEMILLA.movimientos.map(m=>({...m,anio:2026})),
 notas:Object.fromEntries(Object.entries(SEMILLA.notas).map(([k,v])=>['2026-'+k,v])),
-catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal'};guardar()}
+catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'papel'};guardar()}
+if(!TEMAS_RESUMEN[S.temaResumen])S.temaResumen='papel';
 normalizaMovs();guardar();
 let vista='inicio';
 const $=id=>document.getElementById(id);
@@ -194,19 +257,22 @@ function vResumen(){const datos=MESES.map((n,i)=>{const ms=movsMes(S.anio,i+1).f
   const ent=ms.filter(m=>tipoMov(m)==='entrada').reduce((a,m)=>a+ +m.monto,0);
   const sal=ms.filter(m=>tipoMov(m)==='salida').reduce((a,m)=>a+ +m.monto,0);
   return{n,mes:i+1,ent,sal,final:totales(S.anio,i+1).final,tiene:ms.length>0}}).filter(d=>d.tiene);
- if(!datos.length){$('main').innerHTML=`<h2>Resumen del año ${S.anio}</h2><div class="card empty">Aún no hay movimientos en ${S.anio}</div>`;return}
+ const tema=TEMAS_RESUMEN[S.temaResumen]?S.temaResumen:'papel';
+ const titulo=`<h2 class="res-title">Resumen<small>del año ${S.anio}</small></h2>`;
+ if(!datos.length){$('main').innerHTML=`<div class="res-sheet res-${tema}">${titulo}<p class="resnota">Aún no hay movimientos en ${S.anio}</p></div>`;return}
  const saldoAnt=totales(S.anio,datos[0].mes).ant;
  const te=datos.reduce((a,d)=>a+d.ent,0),ts=datos.reduce((a,d)=>a+d.sal,0);
  const fin=totales(S.anio,12).final;
  const filas=datos.map(d=>`<tr class="${d.mes===S.mes?'actual':''}" onclick="irMes(${d.mes})"><td>${d.n}</td><td class="ent">${money(d.ent)}</td><td class="sal">${money(d.sal)}</td><td><b>${money(d.final)}</b></td></tr>`).join('');
- $('main').innerHTML=`<h2>Resumen del año ${S.anio}</h2><div class="card">
- <div class="saldoant-top"><div><div class="sa-label">Saldo anterior</div><div class="sa-sub">Dinero que ya había en caja</div></div><div class="sa-monto">${money(saldoAnt)}</div></div>
+ $('main').innerHTML=`<div class="res-sheet res-${tema}">${titulo}
+ <div class="res-ant"><span>Saldo anterior</span><span class="res-dots"></span><b>${money(saldoAnt)}</b></div>
+ <p class="res-antnota">Dinero que ya había en caja.</p>
  <table class="resumen"><tr><th>Mes</th><th class="ent">Entradas</th><th class="sal">Salidas</th><th>Saldo</th></tr>
  ${filas}
  <tr class="totalanio"><td>TOTAL AÑO</td><td class="ent">${money(te)}</td><td class="sal">${money(ts)}</td><td>${money(fin)}</td></tr></table>
  <p class="resnota">Solo los meses con movimientos. El saldo anterior no cuenta como entrada del año.</p></div>`}
 function cfgRow(t,s,fn){return`<div class="cfgrow" onclick="${fn}"><div><b>${t}</b><small>${s}</small></div><span>›</span></div>`}
-function vConfig(){window._pinActual=S.pin;$('main').innerHTML=`<h2>‹ Configuración</h2>
+function vConfig(){window._pinActual=S.pin;window._temaResumenActual=S.temaResumen;$('main').innerHTML=`<h2>‹ Configuración</h2>
  <div class="label">GENERAL</div><div class="card">
  ${cfgRow('Año',S.anio,'cfgAnio()')}
  ${cfgRow('Nombre de la congregación',esc(S.congregacion)+' · México','cfgCong()')}</div>
@@ -221,7 +287,8 @@ function vConfig(){window._pinActual=S.pin;$('main').innerHTML=`<h2>‹ Configur
  <button class="add" style="width:100%;margin-top:10px" onclick="restaurarPegado()">Restaurar pegado</button></div></div>
  <div class="label">SEGURIDAD Y APARIENCIA</div><div class="card">
  ${cfgRow('Bloqueo con PIN',S.pin?'Activado · tocar para cambiar o quitar':'Desactivado · tocar para poner PIN','cfgPin()')}
- ${cfgRow('Apariencia',(S.tema==='oscuro'?'Tema oscuro':'Tema verde azulado')+' · letra '+S.letra,'cfgApariencia()')}</div>
+ ${cfgRow('Apariencia',(S.tema==='oscuro'?'Tema oscuro':'Tema verde azulado')+' · letra '+S.letra,'cfgApariencia()')}
+ ${cfgRow('Tema del Resumen',TEMAS_RESUMEN[S.temaResumen]||TEMAS_RESUMEN.papel,'cfgTemaResumen()')}</div>
  <p class="fecha" style="text-align:center">Solo tú ves estas cuentas en tu teléfono.</p>`}
 function dlg(html){const d=$('dlg');d.innerHTML=html;d.showModal()}
 function cerrar(){$('dlg').close()}
@@ -275,9 +342,10 @@ function restaurarRespaldo(t){try{
   t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
   const d=JSON.parse(t);if(!d||!Array.isArray(d.movimientos))throw 0;
   if(confirm('¿Restaurar este respaldo? Reemplaza los datos actuales.')){
-   S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal'},d);
+   S=Object.assign({anio:2026,mes:12,congregacion:'Pueblo Nuevo Autopan',notas:{},catExtra:{entrada:[],salida:[]},pin:null,tema:'verde',letra:'normal',temaResumen:'papel'},d);
    if(!S.catExtra)S.catExtra={entrada:[],salida:[]};
    if(!d.pin&&window._pinActual)S.pin=window._pinActual;
+   if(!TEMAS_RESUMEN[d.temaResumen]&&TEMAS_RESUMEN[window._temaResumenActual])S.temaResumen=window._temaResumenActual;
    S.movimientos=S.movimientos.map(m=>Object.assign({anio:S.anio,concepto:''},m));normalizaMovs();
    guardar();vista='inicio';render();alert('Respaldo restaurado. Saldo final: '+money(totales(S.anio,S.mes).final))}
  }catch(_){alert('Ese texto no es un respaldo válido. Pega el respaldo completo.')}}
@@ -300,6 +368,13 @@ async function guardarPin(){const p=$('fPin').value.trim();
 async function desbloquear(){if(await hashPin($('pinIn').value.trim())===S.pin){
  sessionStorage.setItem('cuaderno-ok','1');$('lock').style.display='none'}
  else $('pinErr').textContent='PIN incorrecto.'}
+function cfgTemaResumen(){dlg(`<h2 style="margin-top:0">Tema del Resumen</h2>
+ <label class="f">Elige un estilo</label><select id="fTemaResumen">
+ ${Object.entries(TEMAS_RESUMEN).map(([v,n])=>`<option value="${v}" ${S.temaResumen===v?'selected':''}>${n}</option>`).join('')}
+ </select>
+ <p class="fecha">Tu elección queda guardada en este teléfono.</p>
+ <div class="btns"><button class="ghost" onclick="cerrar()">Cancelar</button>
+ <button class="primary" onclick="S.temaResumen=document.getElementById('fTemaResumen').value;guardar();cerrar();render()">Guardar</button></div>`)}
 function cfgApariencia(){dlg(`<h2 style="margin-top:0">Apariencia</h2>
  <label class="f">Tema</label><select id="fTema">
  <option value="verde" ${S.tema==='verde'?'selected':''}>Verde azulado</option>
