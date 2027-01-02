@@ -70,13 +70,13 @@ table.resumen th:last-child,table.resumen td:last-child{padding-right:8px}
 .cfgrow:last-child{border:0}.cfgrow small{color:var(--mut);display:block;margin-top:2px}
 label.cfgrow{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fileimp{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;overflow:hidden}
-dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,440px);background:var(--card);color:var(--ink)}
+dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,440px);max-height:calc(100dvh - 32px);overflow:hidden;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 label.f{display:block;margin:12px 0 4px;font-weight:700}
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
 .btns{display:flex;gap:10px;margin-top:18px}.btns button{flex:1;padding:12px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
 .primary{background:var(--teal);color:#fff}.ghost{background:var(--bg);color:var(--ink)}.danger{background:#f7e3dc;color:var(--red)}
-.catlist{border-top:1px solid var(--line);margin-top:8px}.catrow{width:100%;display:flex;align-items:center;gap:10px;padding:11px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.catrow span:first-child{flex:1;min-width:0;line-height:1.25}.catrow .lapiz{color:var(--mut);font-size:1.05em;line-height:1}.catnueva{width:100%;margin-top:14px;padding:11px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--teal);font:inherit;font-weight:700;cursor:pointer}body.oscuro .catnueva{color:#7fd6c9}.catrow:focus-visible{outline:2px solid var(--navon);outline-offset:-2px;border-radius:8px}
+.catlist{border-top:1px solid var(--line);margin-top:8px}.catlist.deslizable{border-bottom:1px solid var(--line);height:min(44dvh,300px);max-height:min(44dvh,300px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--mut) transparent;padding-right:2px}.catlist:focus{outline:none}.catlist:focus-visible{outline:2px solid var(--navon);outline-offset:2px;border-radius:8px}.catlist::-webkit-scrollbar{width:5px}.catlist::-webkit-scrollbar-thumb{background:var(--mut);border-radius:99px}.catlist .catrow:last-child{border-bottom:0}.catrow{width:100%;display:flex;align-items:center;gap:10px;padding:11px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.catrow span:first-child{flex:1;min-width:0;line-height:1.25}.catrow .lapiz{color:var(--mut);font-size:1.05em;line-height:1}.catnueva{width:100%;margin-top:14px;padding:11px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--teal);font:inherit;font-weight:700;cursor:pointer}body.oscuro .catnueva{color:#7fd6c9}.catrow:focus-visible{outline:2px solid var(--navon);outline-offset:-2px;border-radius:8px}
 #lock{position:fixed;inset:0;background:var(--teal);color:#fff;display:none;align-items:center;justify-content:center;z-index:9}
 #lock .box{width:min(88vw,340px);text-align:center}
 #lock input{text-align:center;font-size:1.4em;letter-spacing:.4em}
@@ -333,8 +333,8 @@ function cfgCong(){dlg(`<h2 style="margin-top:0">Nombre de la congregación</h2>
  <button class="primary" onclick="S.congregacion=document.getElementById('fCong').value.trim()||S.congregacion;guardar();cerrar();render()">Guardar</button></div>`)}
 function cfgCats(tipo){if(!S.catExtra)S.catExtra={entrada:[],salida:[]};if(!S.catNombres)S.catNombres={entrada:{},salida:{}};
  dlg(`<h2 style="margin-top:0">Categorías de ${tipo}s</h2>
- <p class="fecha">Toca una categoría para cambiar su nombre. Los movimientos y los totales no cambian.</p>
- <div class="catlist">`+
+ <p class="fecha">Toca una categoría para cambiar su nombre. Desliza la lista para ver más. Los movimientos y los totales no cambian.</p>
+ <div class="catlist${cats(tipo).length>5?' deslizable':''}" id="catLista">`+
  cats(tipo).map(c=>`<button type="button" class="catrow" data-cat-id="${esc(c[0])}" aria-label="Editar ${esc(c[1])}"><span>${esc(c[1])}</span><span class="lapiz" aria-hidden="true">✎</span></button>`).join('')+
  `</div><button type="button" class="catnueva" id="btnNuevaCat">＋ Nueva categoría</button>
  <div class="btns"><button class="ghost" onclick="cerrar()">Cerrar</button></div>`);
